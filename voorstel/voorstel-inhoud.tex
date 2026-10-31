@@ -23,7 +23,7 @@ Flowkify beschikt over Sarah, een eigen MCP-server die de tijdsregistratie- en p
 
 \subsection{Probleemstelling}
 
-Of een AI-assistent op basis van Sarah deze taken sneller, correcter en goedkoper uitvoert dan een medewerker, is niet gemeten. \todo{bevestig met M.\ van Dun dat hierover nog geen gemeten cijfers bestaan en voeg een kwalitatieve bron toe die aantoont dat het probleem bestaat (zie sectie~\ref{sec:literatuurstudie})} Zonder gemeten cijfers kan Flowkify niet onderbouwd beslissen of, en voor welke taken, de assistent ingezet wordt. Dat risico is reëel: de literatuur toont dat het effect van AI-assistenten sterk afhangt van de taak en de ervaring van de gebruiker, en dat sommige studies zelfs een vertraging meten~\autocite{BeckerEtAl2025}.
+Of een AI-assistent op basis van Sarah deze taken sneller, correcter en goedkoper uitvoert dan een medewerker, is niet gemeten. \todo{bevestig met M.\ van Dun dat hierover nog geen gemeten cijfers bestaan} Manuele gegevensinvoer is bovendien foutgevoelig~\autocite{BarchardPace2011}. Zonder gemeten cijfers kan Flowkify niet onderbouwd beslissen of, en voor welke taken, de assistent ingezet wordt. Dat risico is reëel: de literatuur toont dat het effect van AI-assistenten sterk afhangt van de taak en de ervaring van de gebruiker, en dat sommige studies zelfs een vertraging meten~\autocite{BeckerEtAl2025}.
 
 \subsection{Doelgroep}
 
@@ -59,6 +59,10 @@ De stageopdracht bij Flowkify bestaat uit het verder uitbouwen van Sarah: nieuwe
 \section{Literatuurstudie}%
 \label{sec:literatuurstudie}
 
+\subsection{Manuele, terugkerende taken}
+
+Manuele gegevensinvoer is foutgevoelig. In een experiment met 195 deelnemers leverde visuele controle 2958\% meer fouten op dan dubbele invoer en was ze niet significant beter dan enkelvoudige invoer; zulke fouten vertekenden de statistische resultaten~\autocite{BarchardPace2011}. Automatisering van routinematig backofficewerk kan dat werk sneller en nauwkeuriger maken: bij Telefonica O2 leidde de inzet van robotic process automation (RPA) tot snellere en nauwkeurigere verwerking, met een jaarlijks rendement op investering tot 200\%~\autocite{LacityWillcocks2016}. Een literatuurstudie over RPA, waarbij softwarebots gebruikersacties nabootsen om de werklast van mensen te verminderen, stelt echter vast dat het academisch onderzoek achterloopt op de praktijk~\autocite{SyedEtAl2020}. Waar RPA-bots vooraf vastgelegde gebruikersacties nabootsen, interpreteert een MCP-assistent opdrachten in natuurlijke taal. De snelheid en nauwkeurigheid van zo'n assistent zijn daarom niet zonder meer af te leiden uit resultaten met RPA.
+
 \subsection{MCP en Dataverse}
 
 MCP is een open protocol waarbij hosts (LLM-toepassingen) via clients verbinden met servers die context en mogelijkheden aanbieden. Berichten verlopen via JSON-RPC~2.0. Servers kunnen \emph{resources} (data), \emph{prompts} (sjabloonberichten) en \emph{tools} (functies die het model kan uitvoeren) aanbieden~\autocite{MCPSpec2026}. De specificatie vereist dat hosts expliciete toestemming van de gebruiker krijgen voordat een tool wordt aangeroepen, omdat tools als willekeurige code-uitvoering beschouwd worden~\autocite{MCPSpec2026}.
@@ -92,9 +96,6 @@ Zelfgerapporteerde werktijd bevat meetfouten, onder meer door de gekozen referen
 \subsection{Onderzoekshiaat}
 
 De geraadpleegde benchmarks meten vooral het slagingspercentage van agents in gesimuleerde omgevingen en zijn ontworpen om modellen onderling te vergelijken. De geraadpleegde productiviteitsstudies meten chat- en codeassistenten bij schrijf-, programmeer- en supporttaken. In de tot nu toe geraadpleegde bronnen is geen studie gevonden die een MCP-assistent op bedrijfsdata in Dataverse vergelijkt met uitvoering zonder assistent op snelheid, nauwkeurigheid én kost in een echte bedrijfscontext. \todo{verdiep de zoektocht (Google Scholar, ACM, IEEE) met onder meer termen als ``LLM agent'' en ``enterprise data'' en pas deze zin aan op het resultaat} Dat hiaat vormt de aanleiding voor dit onderzoek.
-
-\todo{voeg een kwalitatieve bron toe die aantoont dat terugkerende administratieve of data-invoertaken tijd en fouten kosten; de bronnen die tot nu toe niet konden geverifieerd worden staan in \texttt{bronnen/bronnen.md}}
-
 %---------- Methodologie ------------------------------------------------------
 \section{Methodologie}%
 \label{sec:methodologie}
