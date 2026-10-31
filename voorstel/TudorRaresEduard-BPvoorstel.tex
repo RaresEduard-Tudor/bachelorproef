@@ -30,11 +30,10 @@
 % (voorkomt tekst die over de kolomrand loopt); wijzigt de vormgeving niet.
 \emergencystretch=3em
 
-\title{Het effect van een MCP-gebaseerde AI-assistent op snelheid, nauwkeurigheid en kosten van terugkerende tijdsregistratie- en projectdatataken in Dataverse: een casestudie bij Flowkify}
+\title{Het effect van een MCP-gebaseerde AI-assistent op snelheid, nauwkeurigheid en kosten van terugkerende Dataverse-taken, vergeleken met manuele uitvoering: een casestudie bij Flowkify}
 
-% TODO: vul familienaam en HOGENT-studentmailadres in
-\author{Rares [familienaam]}
-\email{voornaam.familienaam@student.hogent.be}
+\author{Rares-Eduard Tudor}
+\email{rareseduard.tudor@student.hogent.be}
 
 % TODO: Medestudent
 % Gaat het om een bachelorproef in samenwerking met een student in een andere
@@ -42,8 +41,7 @@
 % \author{Yasmine Alaoui (naam opleiding)}
 % \email{yasmine.alaoui@student.hogent.be}
 
-% TODO: voeg het mailadres van de co-promotor toe
-\supervisor[Co-promotor]{M. van Dun (Flowkify)}
+\supervisor[Co-promotor]{M. van Dun (Flowkify, \href{mailto:maarten@flowkify.com}{maarten@flowkify.com})}
 
 % Binnen welke specialisatierichting uit 3TI situeert dit onderzoek zich?
 % Kies uit deze lijst:
@@ -57,12 +55,12 @@
 %   zelf
 %
 \specialisation{Full Stack Developer}
-\keywords{Model Context Protocol, Dataverse, Power Platform, AI-assistent, tijdsregistratie}
+\keywords{Model Context Protocol, Dataverse, Power Platform, AI-assistent, procesautomatisering}
 
 \begin{document}
 
 \begin{abstract}
-  Large language models (LLM's) kunnen via het Model Context Protocol (MCP) rechtstreeks acties uitvoeren op bedrijfsdata, bijvoorbeeld in Microsoft Dataverse. Bij Flowkify voeren medewerkers terugkerende taken rond tijdsregistratie en projectdata manueel uit in het Power Platform, terwijl het bedrijf met Sarah een eigen MCP-server heeft die deze data ontsluit voor AI-assistenten. Het is echter niet gemeten of zo'n assistent die taken sneller, correcter en goedkoper uitvoert dan een medewerker. Deze bachelorproef onderzoekt daarom in welke mate een MCP-gebaseerde AI-assistent de snelheid, nauwkeurigheid en kosten van terugkerende tijdsregistratie- en projectdatataken in Dataverse beïnvloedt in vergelijking met manuele uitvoering. Na een baselinemeting van de manuele werkwijze wordt in een testomgeving met testdata een meetharnas gebouwd dat dezelfde vaste takenset zowel manueel als via de assistent laat uitvoeren, waarbij doorlooptijd, correctheid volgens vooraf vastgelegde acceptatiecriteria en totale kost per taak worden geregistreerd en gepaard vergeleken. Op basis van de literatuur wordt verwacht dat de assistent gestructureerde opvraagtaken sneller uitvoert, dat schrijfacties meer fouten opleveren dan opvraagtaken, en dat de tokenkost beperkt blijft ten opzichte van de arbeidskost. Indien deze verwachtingen bevestigd worden, kan Flowkify de assistent verantwoord inzetten voor opvraagtaken en voor schrijfacties enkel mits menselijke controle.
+  Large language models (LLM's) kunnen via het Model Context Protocol (MCP) rechtstreeks acties uitvoeren op bedrijfsdata, bijvoorbeeld in Microsoft Dataverse. Bij Flowkify voeren medewerkers dagelijks terugkerende taken uit in Dataverse, terwijl het bedrijf met Sarah een eigen MCP-server heeft die bedrijfsdata ontsluit voor AI-assistenten. Het is echter niet gemeten of zo'n assistent die taken sneller, correcter en goedkoper uitvoert dan een medewerker. Deze bachelorproef onderzoekt daarom in welke mate een MCP-gebaseerde AI-assistent de snelheid, nauwkeurigheid en kosten van terugkerende Dataverse-taken beïnvloedt in vergelijking met manuele uitvoering. Uit een takenlijst die de co-promotor aanlevert wordt een aantal taken gekozen en per taak gemeten zonder assistent (nulmeting). Daarna voert een medewerker dezelfde taken uit met de assistent in een testomgeving, waarbij een meetharnas doorlooptijd, voltooiingsgraad, correctheid volgens vooraf vastgelegde acceptatiecriteria en kost per taak registreert; de metingen worden gepaard vergeleken. Verwacht wordt dat de assistent de grootste winst oplevert op het vlak van tijd, dat eenvoudige taken vaker volledig en correct worden afgerond dan complexe taken, en dat de tokenkost beperkt blijft ten opzichte van de arbeidskost. Indien deze verwachtingen bevestigd worden, kan Flowkify de assistent verantwoord inzetten voor eenvoudige taken en voor complexe taken enkel met menselijke controle.
 \end{abstract}
 
 \tableofcontents

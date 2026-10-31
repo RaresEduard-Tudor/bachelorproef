@@ -19,40 +19,40 @@ Large language models (LLM's) worden steeds vaker ingezet als assistent die niet
 
 \subsection{Casus: Flowkify en Sarah}
 
-Flowkify beschikt over Sarah, een eigen MCP-server die de tijdsregistratie- en projectdata van het bedrijf ontsluit. Sarah draait op Azure Container Apps, is gekoppeld aan de Power Platform-omgeving van Flowkify en gebruikt Dataverse als onderliggende databank. Medewerkers van Flowkify voeren terugkerende taken rond tijdsregistratie en projectdata uit in het Power Platform. \todo{bevestig met M.\ van Dun welke taken dit precies zijn (bijvoorbeeld uren registreren of corrigeren, uren en budget per project opvragen, overzichten samenstellen), hoe vaak ze voorkomen, wie ze uitvoert en dat ze momenteel manueel gebeuren}
+Flowkify beschikt over Sarah, een eigen MCP-server die de tijdsregistratie- en projectdata van het bedrijf ontsluit. Sarah draait op Azure Container Apps, is gekoppeld aan de Power Platform-omgeving van Flowkify en gebruikt Dataverse als onderliggende databank. Een eerste versie van Sarah is al in gebruik. Medewerkers van Flowkify voeren dagelijks terugkerende taken uit in Dataverse. De co-promotor levert een lijst van die taken aan in november 2026, omdat het bedrijf op dat moment druk bezet is. Dit voorstel legt daarom de selectiecriteria en de meetopzet vast, en de concrete taken worden opgenomen in het finale voorstel. \todo{voeg de takenlijst toe zodra M.\ van Dun ze bezorgd heeft (verwacht in november 2026)}
 
 \subsection{Probleemstelling}
 
-Of een AI-assistent op basis van Sarah deze taken sneller, correcter en goedkoper uitvoert dan een medewerker, is niet gemeten. \todo{bevestig dat Flowkify hierover nog geen gemeten cijfers heeft en voeg een kwalitatieve bron toe die aantoont dat het probleem bestaat (zie sectie~\ref{sec:literatuurstudie})} Zonder gemeten cijfers kan Flowkify niet onderbouwd beslissen of, en voor welke taken, de assistent ingezet wordt. Dat risico is reëel: de literatuur toont dat het effect van AI-assistenten sterk afhangt van de taak en de ervaring van de gebruiker, en dat sommige studies zelfs een vertraging meten~\autocite{BeckerEtAl2025}.
+Of een AI-assistent op basis van Sarah deze taken sneller, correcter en goedkoper uitvoert dan een medewerker, is niet gemeten. \todo{bevestig met M.\ van Dun dat hierover nog geen gemeten cijfers bestaan en voeg een kwalitatieve bron toe die aantoont dat het probleem bestaat (zie sectie~\ref{sec:literatuurstudie})} Zonder gemeten cijfers kan Flowkify niet onderbouwd beslissen of, en voor welke taken, de assistent ingezet wordt. Dat risico is reëel: de literatuur toont dat het effect van AI-assistenten sterk afhangt van de taak en de ervaring van de gebruiker, en dat sommige studies zelfs een vertraging meten~\autocite{BeckerEtAl2025}.
 
 \subsection{Doelgroep}
 
-De doelgroep bestaat uit de medewerkers van Flowkify die tijdsregistratie- en projectdata gebruiken, de ontwikkelaars die Sarah beheren en de beslissers die bepalen of een MCP-assistent in de werking wordt opgenomen.
+De doelgroep bestaat uit de medewerkers van Flowkify die de taken uitvoeren, de ontwikkelaars die Sarah beheren en de beslissers die bepalen of een MCP-assistent in de werking wordt opgenomen.
 
 \subsection{Onderzoeksvraag}
 
 De centrale onderzoeksvraag luidt:
 
-\noindent\emph{In welke mate beïnvloedt een MCP-gebaseerde AI-assistent de snelheid, nauwkeurigheid en kosten van terugkerende taken rond tijdsregistratie en projectdata in Dataverse bij Flowkify, in vergelijking met manuele uitvoering?}
+\noindent\emph{In welke mate beïnvloedt een MCP-gebaseerde AI-assistent de snelheid, nauwkeurigheid en kosten van terugkerende Dataverse-taken bij Flowkify, in vergelijking met manuele uitvoering?}
 
 De volgende deelvragen helpen om deze vraag te beantwoorden. Deelvragen 1 tot en met 3 behoren tot het probleemdomein, deelvragen 4 tot en met 6 tot het oplossingsdomein.
 
 \begin{enumerate}
-  \item Welke terugkerende tijdsregistratie- en projectdatataken voeren medewerkers van Flowkify momenteel uit in Dataverse en hoe vaak komen ze voor?
-  \item Wat zijn voor die taken de huidige doorlooptijd, foutenlast en kost bij manuele uitvoering (de baseline)?
+  \item Welke terugkerende Dataverse-taken voeren medewerkers van Flowkify dagelijks uit, hoe vaak komen ze voor en hoe complex zijn ze?
+  \item Wat zijn voor die taken de huidige doorlooptijd, foutenlast en kost zonder assistent (de nulmeting)?
   \item Aan welke eisen op het vlak van correctheid, rechten en traceerbaarheid moet de uitvoering van die taken voldoen?
   \item Hoe ontsluit een MCP-server zoals Sarah data en acties uit Dataverse voor een LLM-assistent en welke beperkingen en risico's beschrijft de literatuur?
-  \item Hoe verschillen snelheid, nauwkeurigheid en kost tussen uitvoering via de assistent en manuele uitvoering van dezelfde taken, gemeten met dezelfde acceptatiecriteria?
+  \item Hoe verschillen snelheid, nauwkeurigheid en kost tussen uitvoering via de assistent en uitvoering zonder assistent voor dezelfde taken, gemeten met dezelfde acceptatiecriteria, en hoe hangt dat verschil af van de complexiteit van de taak?
   \item Onder welke voorwaarden is het inzetten van de assistent voor Flowkify kwalitatief en economisch verantwoord?
 \end{enumerate}
 
 \subsection{Onderzoeksdoelstelling}
 
-Het concrete eindresultaat bestaat uit drie delen: (1) een meetharnas als proof-of-concept dat een vaste takenset herhaalbaar manueel en via de assistent laat uitvoeren en alle metingen registreert, (2) een meetrapport met de baseline en de vergelijking per taaktype en (3) een onderbouwde aanbeveling voor Flowkify. De bachelorproef is geslaagd als voor elk geselecteerd taaktype doorlooptijd, nauwkeurigheid en kost zijn gemeten met het vooraf vastgelegde aantal herhalingen per conditie en als elke deelvraag een onderbouwd antwoord krijgt.
+Het concrete eindresultaat bestaat uit drie delen: (1) een meetharnas als proof-of-concept dat een vaste takenset herhaalbaar met en zonder assistent laat uitvoeren en alle metingen registreert, (2) een meetrapport met de nulmeting en de vergelijking per taak en (3) een onderbouwde aanbeveling voor Flowkify. De bachelorproef is geslaagd als voor elke geselecteerde taak doorlooptijd, nauwkeurigheid en kost zijn gemeten met het vooraf vastgelegde aantal herhalingen per conditie en als elke deelvraag een onderbouwd antwoord krijgt.
 
 \subsection{Afbakening ten opzichte van de stage}
 
-De stageopdracht bij Flowkify bestaat uit het verder uitbouwen van Sarah: nieuwe tools en endpoints, een uitgebreidere koppeling met Dataverse, opvolging van de deployment en documentatie. De bachelorproef bouwt Sarah niet verder uit. Ze meet en evalueert het effect van een MCP-assistent op bestaande, terugkerende taken. De eigen bijdrage bestaat uit de takeninventaris, de acceptatiecriteria, het meetharnas, het experiment en de kostenanalyse. Het slagen voor de stage en voor de bachelorproef is dus onafhankelijk van elkaar.
+De stageopdracht bij Flowkify bestaat uit het verder uitbouwen van Sarah: nieuwe tools en endpoints, een uitgebreidere koppeling met Dataverse, opvolging van de deployment en documentatie. De bachelorproef bouwt Sarah niet verder uit. Ze meet en evalueert het effect van een MCP-assistent op bestaande, terugkerende taken. De eigen bijdrage bestaat uit de takenselectie, de acceptatiecriteria, het meetharnas, het experiment en de kostenanalyse. Het slagen voor de stage en voor de bachelorproef is dus onafhankelijk van elkaar. Omdat Sarah tijdens de stage evolueert, wordt de versie die in het experiment wordt gebruikt vastgelegd (zie sectie~\ref{sec:methodologie}).
 
 %---------- Stand van zaken ---------------------------------------------------
 
@@ -71,6 +71,12 @@ Gecontroleerde studies tonen uiteenlopende resultaten. Ontwikkelaars met GitHub 
 
 Deze studies tonen dat het effect afhangt van taak, ervaring en context, en dat de verwachting van gebruikers niet betrouwbaar is. Een meting in de eigen context van Flowkify is daarom nodig.
 
+\subsection{Agents op zakelijke taken}
+
+Benchmarks meten hoe vaak LLM-agents zakelijke taken zelfstandig voltooien. In $\tau$-bench slaagden zelfs de beste agents met functie-aanroepen in minder dan 50\% van de taken, en waren ze weinig consistent: het aandeel taken dat in acht herhalingen telkens slaagde (pass\textasciicircum 8) bleef in het retaildomein onder 25\%~\autocite{YaoEtAl2024}. In TheAgentCompany, een gesimuleerd softwarebedrijf, voltooide de beste agent 30\% van de taken zelfstandig; een groot deel van de eenvoudigere taken lukte, terwijl moeilijkere taken met een lange reeks stappen buiten bereik bleven~\autocite{XuEtAl2024}. WorkArena, met kenniswerktaken op het ServiceNow-platform, vond eveneens een grote kloof naar volledige automatisering~\autocite{DrouinEtAl2024}. MCP-Bench, dat modellen verbindt met 28 live MCP-servers en ongeveer 250 tools, concludeert dat de taken uitdagend blijven voor 20 geavanceerde LLM's~\autocite{WangEtAl2026}.
+
+Twee elementen uit deze studies sturen het ontwerp van dit onderzoek: de taakcomplexiteit blijkt de voltooiingsgraad te bepalen, en één geslaagde uitvoering zegt weinig over de consistentie. Het onderzoek classificeert de taken daarom volgens complexiteit en voert elke taak meermaals uit.
+
 \subsection{Beveiliging en betrouwbaarheid}
 
 \textcite{HouEtAl2025} beschrijven de levenscyclus van een MCP-server in vier fasen en stellen een bedreigingstaxonomie op met 16 scenario's voor vier types aanvallers. Voor deze bachelorproef is dit relevant omdat de assistent schrijfacties op Dataverse kan uitvoeren. Het experiment verloopt daarom in een testomgeving met testdata en met minimale rechten voor de assistent.
@@ -79,35 +85,41 @@ Deze studies tonen dat het effect afhangt van taak, ervaring en context, en dat 
 
 De kost van een LLM wordt aangerekend per miljoen invoer- en uitvoertokens, met een verschillende prijs per model~\autocite{AnthropicPricing2026}. Bovenop de tokenkost komen de eventuele Dataverse MCP-facturatie, de hostingkost van Sarah op Azure Container Apps en de arbeidskost van de medewerker die de opdracht formuleert en het resultaat controleert.
 
+\subsection{Meten van tijd}
+
+Zelfgerapporteerde werktijd bevat meetfouten, onder meer door de gekozen referentieperiode~\autocite{Jacobs1998}. Daarom wordt de doorlooptijd in dit onderzoek automatisch gelogd met tijdstempels en niet door de deelnemers zelf gerapporteerd.
+
 \subsection{Onderzoekshiaat}
 
-De geraadpleegde studies meten chatassistenten of codeassistenten bij schrijf-, programmeer- en supporttaken. In de tot nu toe geraadpleegde bronnen is geen studie gevonden die een MCP-assistent op gestructureerde bedrijfsdata in Dataverse vergelijkt met manuele uitvoering op snelheid, nauwkeurigheid én kost. \todo{verdiep de zoektocht (Google Scholar, ACM, IEEE) met onder meer termen als ``LLM agent'' en ``enterprise data'' en pas deze zin aan op het resultaat} Dat hiaat vormt de aanleiding voor dit onderzoek.
+De geraadpleegde benchmarks meten vooral het slagingspercentage van agents in gesimuleerde omgevingen en zijn ontworpen om modellen onderling te vergelijken. De geraadpleegde productiviteitsstudies meten chat- en codeassistenten bij schrijf-, programmeer- en supporttaken. In de tot nu toe geraadpleegde bronnen is geen studie gevonden die een MCP-assistent op bedrijfsdata in Dataverse vergelijkt met uitvoering zonder assistent op snelheid, nauwkeurigheid én kost in een echte bedrijfscontext. \todo{verdiep de zoektocht (Google Scholar, ACM, IEEE) met onder meer termen als ``LLM agent'' en ``enterprise data'' en pas deze zin aan op het resultaat} Dat hiaat vormt de aanleiding voor dit onderzoek.
 
-\todo{voeg een kwalitatieve bron toe voor het probleemdomein, bijvoorbeeld over de nauwkeurigheid van tijdsregistratie of over de tijd die terugkerende administratieve taken innemen}
+\todo{voeg een kwalitatieve bron toe die aantoont dat terugkerende administratieve of data-invoertaken tijd en fouten kosten; de bronnen die tot nu toe niet konden geverifieerd worden staan in \texttt{bronnen/bronnen.md}}
 
 %---------- Methodologie ------------------------------------------------------
 \section{Methodologie}%
 \label{sec:methodologie}
 
-Het onderzoek bestaat uit een baselinemeting en een gepaard experiment in een testomgeving. Elke fase beantwoordt één of meer deelvragen en levert een concrete deliverable op.
+Het onderzoek bestaat uit een nulmeting en een gepaard experiment in een testomgeving. Elke fase beantwoordt één of meer deelvragen en levert een concrete deliverable op.
 
-\subsection{Fase 1: probleemanalyse en baseline (deelvragen 1 t.e.m.\ 3)}
+\subsection{Fase 1: takenselectie en nulmeting (deelvragen 1 t.e.m.\ 3)}
 
-In gesprek met de co-promotor en de medewerkers van Flowkify wordt een inventaris opgesteld van de terugkerende tijdsregistratie- en projectdatataken, met frequentie, uitvoerder en benodigde rechten. Per taak worden acceptatiecriteria vastgelegd, bijvoorbeeld welke velden van welke Dataverse-records na uitvoering welke waarde moeten hebben. Daarna wordt de manuele uitvoering gemeten: doorlooptijd per uitvoering en aantal fouten volgens de acceptatiecriteria. \emph{Deliverable}: takeninventaris, acceptatiecriteria en baseline.
+De co-promotor levert in november 2026 een lijst van dagelijkse taken aan. Uit die lijst worden minstens vijf taken geselecteerd die terugkerend, afgebakend en controleerbaar zijn. Elke taak wordt geclassificeerd volgens complexiteit, bijvoorbeeld op basis van het aantal stappen, het aantal betrokken Dataverse-tabellen en het onderscheid tussen opvragen en wijzigen, zodat zowel eenvoudige als complexere taken aan bod komen. Per taak worden acceptatiecriteria vastgelegd, bijvoorbeeld welke velden van welke Dataverse-records na uitvoering welke waarde moeten hebben.
+
+Daarna volgt de nulmeting: dezelfde taken worden uitgevoerd zonder assistent. Volgens de co-promotor kan dit door oude processen opnieuw uit te voeren of door de MCP tijdelijk niet te gebruiken (M.\ van Dun, persoonlijke communicatie, \todo{datum}). Gemeten worden de doorlooptijd per uitvoering en het aantal fouten volgens de acceptatiecriteria. \emph{Deliverable}: takenselectie met complexiteitsclassificatie, acceptatiecriteria en nulmeting.
 
 \subsection{Fase 2: meetharnas (deelvragen 4 en 5)}
 
-Een meetharnas wordt gebouwd in een testomgeving met synthetische testdata, zonder productiedata of persoonsgegevens. Het harnas zet de testomgeving voor elke uitvoering terug in een gekende begintoestand, registreert tijdstempels, vergelijkt de resulterende Dataverse-records automatisch met de verwachte records en logt het aantal ingevoerde en uitgevoerde tokens. De assistent is een LLM-client die via Sarah toegang heeft tot de testomgeving. \todo{kies samen met Flowkify het model en de client} \emph{Deliverable}: werkend meetharnas met broncode in bijlage.
+Een meetharnas wordt gebouwd in een testomgeving met synthetische testdata, zonder productiedata of persoonsgegevens. Het harnas zet de testomgeving voor elke uitvoering terug in een gekende begintoestand, registreert tijdstempels, vergelijkt de resulterende Dataverse-records automatisch met de verwachte records en logt het aantal ingevoerde en uitgevoerde tokens. De assistent is een LLM-client die via Sarah toegang heeft tot de testomgeving. Omdat Sarah tijdens de stage wordt uitgebreid, wordt de gebruikte versie vastgelegd (tag of commit) en blijft die ongewijzigd tijdens het experiment. \todo{kies samen met Flowkify het model, de client en de Sarah-versie} \emph{Deliverable}: werkend meetharnas met broncode in bijlage.
 
 \subsection{Fase 3: experiment (deelvragen 5 en 6)}
 
-Een vaste takenset wordt in twee condities uitgevoerd: manueel en via de assistent. In de assistentconditie formuleert een medewerker de opdracht, controleert het resultaat en bevestigt het. De doorlooptijd omvat dus het formuleren van de opdracht en de controle, omdat enkel zo de situatie in de praktijk wordt weergegeven. Het voorlopige ontwerp bevat minstens vijf taaktypes (opvraagtaken en schrijftaken), met per taaktype minstens tien herhalingen per conditie, uitgevoerd door minstens drie medewerkers. De volgorde van condities wordt gerandomiseerd en een korte oefenronde beperkt leereffecten. \todo{bevestig aantallen en beschikbaarheid van medewerkers met de co-promotor}
+De geselecteerde takenset wordt in twee condities uitgevoerd: zonder assistent en met assistent. In de assistentconditie formuleert een medewerker de opdracht, controleert het resultaat en bevestigt het. De doorlooptijd omvat dus het formuleren van de opdracht en de controle, omdat enkel zo de situatie in de praktijk wordt weergegeven. Het voorlopige ontwerp voorziet minstens tien herhalingen per taak en conditie, uitgevoerd door minstens drie medewerkers. De volgorde van condities wordt gerandomiseerd en een korte oefenronde beperkt leereffecten. \todo{bevestig aantallen en beschikbaarheid van medewerkers met de co-promotor}
 
 De volgende maten worden gemeten:
 
 \begin{itemize}
   \item \textbf{Snelheid}: doorlooptijd per uitvoering in seconden, van start van de taak tot bevestigd resultaat.
-  \item \textbf{Nauwkeurigheid}: het aandeel uitvoeringen dat voldoet aan alle acceptatiecriteria, aangevuld met een indeling van de fouten per categorie.
+  \item \textbf{Nauwkeurigheid}: het aandeel uitvoeringen dat voldoet aan alle acceptatiecriteria, aangevuld met een indeling van de fouten per categorie. Daarnaast de voltooiingsgraad (\emph{completion rate}): het aandeel uitvoeringen waarin de assistent de taak zonder manuele tussenkomst afrondt, en de consistentie: het aandeel taken dat in alle herhalingen slaagt~\autocite{YaoEtAl2024}.
   \item \textbf{Kosten}: kost per correct uitgevoerde taak, berekend als de som van arbeidskost (doorlooptijd $\times$ uurtarief), tokenkost, eventuele Dataverse MCP-facturatie en hostingkost, gedeeld door het aantal correcte uitvoeringen. Foutieve uitvoeringen verhogen zo de kost per correcte taak. \todo{vraag het interne uurtarief of een representatief tarief aan Flowkify}
 \end{itemize}
 
@@ -115,15 +127,16 @@ De succescriteria zijn vooraf vastgelegd: een verschil wordt pas als relevant be
 
 \subsection{Fase 4: analyse en aanbeveling (deelvragen 5 en 6)}
 
-De metingen worden per taaktype gepaard vergeleken. Voor doorlooptijd en kost worden mediaan en interkwartielafstand gerapporteerd, samen met een Wilcoxon signed-rank test en een effectgrootte met een bootstrap-interval. Voor nauwkeurigheid wordt de McNemar-test gebruikt. Uit de kost per correcte taak en de uitvoeringsfrequentie uit fase 1 wordt het break-evenpunt berekend. \emph{Deliverable}: meetrapport en aanbeveling.
+De metingen worden per taak gepaard vergeleken, en de resultaten worden naast elkaar gelegd voor eenvoudige en complexe taken. Voor doorlooptijd en kost worden mediaan en interkwartielafstand gerapporteerd, samen met een Wilcoxon signed-rank test en een effectgrootte met een bootstrap-interval. Voor nauwkeurigheid wordt de McNemar-test gebruikt. Uit de kost per correcte taak en de uitvoeringsfrequentie uit fase 1 wordt het break-evenpunt berekend. \emph{Deliverable}: meetrapport en aanbeveling.
 
 \subsection{Tools en planning}
 
 Het onderzoek gebruikt Sarah, een testomgeving voor Power Platform en Dataverse, een LLM-client, een meetharnas in een scripttaal naar keuze en analyse in Python of R. De planning volgt de tijdslijn van de bachelorproef:
 
 \begin{itemize}
-  \item tot 22/01/2027: voorstel afwerken en takeninventaris opstellen;
-  \item februari 2027: literatuurstudie en methodologie schrijven (draft op 01/03/2027), baseline meten, meetharnas bouwen;
+  \item november 2026: takenlijst ontvangen van de co-promotor;
+  \item tot 22/01/2027: voorstel afwerken, taken selecteren en classificeren;
+  \item februari 2027: literatuurstudie en methodologie schrijven (draft op 01/03/2027), nulmeting uitvoeren, meetharnas bouwen;
   \item maart--april 2027: experiment uitvoeren;
   \item april 2027: analyse en schrijven (finale draft op 03/05/2027);
   \item mei 2027: afwerking, indienen op 28/05/2027 en voorbereiding van poster en verdediging.
@@ -133,20 +146,20 @@ Het onderzoek gebruikt Sarah, een testomgeving voor Power Platform en Dataverse,
 \section{Verwacht resultaat, conclusie}%
 \label{sec:verwachte_resultaten}
 
-Gezien de gemengde resultaten in de literatuur zijn de verwachtingen richtinggevend en niet bewezen:
+Gezien de gemengde resultaten in de literatuur zijn de verwachtingen richtinggevend en niet bewezen. De eerste twee sluiten aan bij wat de co-promotor verwacht (M.\ van Dun, persoonlijke communicatie, \todo{datum}):
 
 \begin{enumerate}
-  \item[H1] De assistent voert gestructureerde opvraagtaken sneller uit dan de manuele werkwijze.
-  \item[H2] Schrijfacties leveren een lager aandeel correcte uitvoeringen op dan opvraagtaken en dan de manuele uitvoering.
-  \item[H3] De tokenkost is klein ten opzichte van de arbeidskost, waardoor de kost per correcte taak voor opvraagtaken daalt.
+  \item[H1] De assistent levert de grootste winst op het vlak van tijd.
+  \item[H2] Eenvoudige taken worden vaker volledig en correct afgerond dan complexe taken, en gaan sneller. Dit sluit aan bij de bevinding dat eenvoudigere taken vaker zelfstandig lukken~\autocite{XuEtAl2024}.
+  \item[H3] De tokenkost is klein ten opzichte van de arbeidskost, waardoor de kost per correcte taak voor eenvoudige taken daalt.
 \end{enumerate}
 
 De resultaten worden gevisualiseerd in drie grafieken:
 
 \begin{itemize}
-  \item een boxplot van de doorlooptijd (y-as: seconden per uitvoering; x-as: taaktype; kleur: conditie);
-  \item een staafdiagram van het aandeel correcte uitvoeringen (y-as: percentage; x-as: taaktype; kleur: conditie) met betrouwbaarheidsintervallen;
+  \item een boxplot van de doorlooptijd (y-as: seconden per uitvoering; x-as: taak, gegroepeerd per complexiteit; kleur: conditie);
+  \item een staafdiagram van de voltooiingsgraad (y-as: percentage; x-as: taak; kleur: conditie) met betrouwbaarheidsintervallen;
   \item een lijndiagram van de maandelijkse totale kost voor beide condities in functie van het aantal uitvoeringen per maand (x-as), waarop het break-evenpunt zichtbaar is.
 \end{itemize}
 
-Indien de verwachtingen bevestigd worden, kan Flowkify de assistent verantwoord inzetten voor opvraagtaken en voor schrijfacties enkel met menselijke controle. De meerwaarde voor Flowkify is een onderbouwde beslissing op basis van eigen cijfers, aangevuld met een herbruikbaar meetharnas dat bij nieuwe tools van Sarah opnieuw kan worden uitgevoerd. Wijken de resultaten af, dan is het net interessant om te onderzoeken waarom, bijvoorbeeld door de foutcategorieën te analyseren.
+Indien de verwachtingen bevestigd worden, kan Flowkify de assistent verantwoord inzetten voor eenvoudige taken en voor complexe taken enkel met menselijke controle. De meerwaarde voor Flowkify is een onderbouwde beslissing op basis van eigen cijfers, aangevuld met een herbruikbaar meetharnas dat bij nieuwe tools van Sarah opnieuw kan worden uitgevoerd. Wijken de resultaten af, dan is het net interessant om te onderzoeken waarom, bijvoorbeeld door de foutcategorieën te analyseren.
