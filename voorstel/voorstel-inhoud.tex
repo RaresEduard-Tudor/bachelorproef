@@ -65,7 +65,7 @@ De doelgroep bestaat uit de medewerkers van Flowkify die de taken uitvoeren, de 
 
 De centrale onderzoeksvraag luidt:
 
-\noindent\emph{In welke mate verbetert een MCP-gebaseerde AI-assistent de snelheid, nauwkeurigheid en kosten van terugkerende taken rond tijdsregistratie, planning en projectmanagement in Dataverse, in vergelijking met manuele uitvoering?}
+\noindent\emph{In welke mate beïnvloedt een MCP-gebaseerde AI-assistent de snelheid, nauwkeurigheid en kosten van terugkerende taken rond tijdsregistratie, planning en projectmanagement in Dataverse, in vergelijking met manuele uitvoering?}
 
 De volgende deelvragen helpen om deze vraag te beantwoorden. Deelvragen 1 tot en met 3 behoren tot het probleemdomein, deelvragen 4 tot en met 6 tot het oplossingsdomein.
 
@@ -84,8 +84,7 @@ Het concrete eindresultaat bestaat uit drie delen: (1) een meetharnas als proof-
 
 \subsection{Afbakening ten opzichte van de stage}
 
-De stageopdracht bij Flowkify bestaat uit het verder uitbouwen van Sara: nieuwe tools en endpoints, een uitgebreidere koppeling met Dataverse, opvolging van de deployment en documentatie. De tools voor taken 9 tot en met 16 (tabel~\ref{tab:taken}) worden tijdens de stage gebouwd. De bachelorproef zelf bouwt Sara niet verder uit: ze meet en evalueert het effect van een MCP-assistent op terugkerende taken met een vastgelegde Sara-versie die alle zestien tools bevat. De eigen bijdrage bestaat uit de takenclassificatie, de acceptatiecriteria, het meetharnas, het experiment en de kostenanalyse. Omdat Sara tijdens de stage evolueert, wordt de versie die in het experiment wordt gebruikt vastgelegd (zie sectie~\ref{sec:methodologie}). Het experiment start pas wanneer die versie klaar is; de planning houdt daar rekening mee.
-
+De stageopdracht bij Flowkify bestaat uit het verder uitbouwen van Sara: nieuwe tools en endpoints, een uitgebreidere koppeling met Dataverse, opvolging van de deployment en documentatie. De tools voor taken 9 tot en met 16 (tabel~\ref{tab:taken}) worden tijdens de stage gebouwd. De bachelorproef zelf bouwt Sara niet verder uit: ze meet en evalueert het effect van een MCP-assistent op terugkerende taken met een vastgelegde Sara-versie. Taken 1 tot en met 8, die Sara vandaag al ondersteunt, vormen de verplichte kern; taken 9 tot en met 16 worden opgenomen voor zover hun tools vóór de start van het experiment in die versie zitten. Het slagen van de bachelorproef hangt zo niet af van de stageplanning. De eigen bijdrage bestaat uit de takenclassificatie, de acceptatiecriteria, het meetharnas, het experiment en de kostenanalyse. Omdat Sara tijdens de stage evolueert, wordt de versie die in het experiment wordt gebruikt vastgelegd (zie sectie~\ref{sec:methodologie}).
 %---------- Stand van zaken ---------------------------------------------------
 
 \section{Literatuurstudie}%
@@ -136,7 +135,7 @@ Het onderzoek bestaat uit een nulmeting en een gepaard experiment in een testomg
 
 \subsection{Fase 1: takenselectie en nulmeting (deelvragen 1 t.e.m.\ 3)}
 
-Het onderzoek omvat alle zestien taken uit tabel~\ref{tab:taken}. Elke taak wordt geclassificeerd volgens complexiteit op basis van het aantal stappen, het aantal betrokken Dataverse-tabellen en het onderscheid tussen lezen en schrijven, zodat eenvoudige en complexere taken afzonderlijk geanalyseerd kunnen worden. Per taak wordt vooraf het juiste resultaat vastgelegd via een directe Dataverse-query. Bij schrijftaken staat de juiste rij met alle velden correct in Dataverse. Een taak geldt als afgewerkt wanneer het resultaat juist is zonder dat de gebruiker het nog moet nakijken of corrigeren (M.\ van Dun, persoonlijke communicatie, 2 november 2026). Schrijftaken worden uitgevoerd in een testomgeving.
+Taken 1 tot en met 8 uit tabel~\ref{tab:taken} worden verplicht onderzocht; taken 9 tot en met 16 worden toegevoegd zodra hun tools klaar zijn. Elke taak wordt geclassificeerd volgens complexiteit op basis van het aantal stappen, het aantal betrokken Dataverse-tabellen en het onderscheid tussen lezen en schrijven, zodat eenvoudige en complexere taken afzonderlijk geanalyseerd kunnen worden. Per taak wordt vooraf het juiste resultaat vastgelegd via een directe Dataverse-query. Bij schrijftaken staat de juiste rij met alle velden correct in Dataverse. Een taak geldt als afgewerkt wanneer het resultaat juist is zonder dat de gebruiker het nog moet nakijken of corrigeren (M.\ van Dun, persoonlijke communicatie, 2 november 2026). Schrijftaken worden uitgevoerd in een testomgeving.
 
 Daarna volgt de nulmeting: dezelfde taken worden uitgevoerd zonder assistent. Die nulmeting is noodzakelijk, omdat Flowkify de duur van de taken vandaag niet meet (M.\ van Dun, persoonlijke communicatie, 2 november 2026). Volgens de co-promotor kan dit door oude processen opnieuw uit te voeren of door de MCP tijdelijk niet te gebruiken (M.\ van Dun, persoonlijke communicatie, \todo{datum}). Gemeten worden de doorlooptijd per uitvoering en het aantal fouten volgens de acceptatiecriteria. \emph{Deliverable}: takenselectie met complexiteitsclassificatie, acceptatiecriteria en nulmeting.
 
@@ -171,7 +170,7 @@ Het onderzoek gebruikt Sara, een testomgeving voor Power Platform en Dataverse, 
   \item 2 november 2026: takenlijst ontvangen van de co-promotor; eind november 2026: overleg met de co-promotor, na toewijzing van de promotor;
   \item tot 22/01/2027: voorstel afwerken, taken classificeren en acceptatiecriteria vastleggen;
   \item februari 2027: literatuurstudie en methodologie schrijven (draft op 01/03/2027), nulmeting uitvoeren, meetharnas bouwen;
-  \item uiterlijk begin maart 2027: tools voor taken 9 tot en met 16 klaar en Sara-versie vastgelegd;
+  \item begin maart 2027: Sara-versie vastgelegd; uitbreidingstaken waarvan de tools dan klaar zijn, worden opgenomen;
   \item maart--april 2027: experiment uitvoeren;
   \item april 2027: analyse en schrijven (finale draft op 03/05/2027);
   \item mei 2027: afwerking, indienen op 28/05/2027 en voorbereiding van poster en verdediging.
