@@ -17,31 +17,63 @@
 
 Large language models (LLM's) worden steeds vaker ingezet als assistent die niet alleen tekst genereert, maar ook acties uitvoert op bedrijfssystemen. Het Model Context Protocol (MCP) standaardiseert hoe zo'n assistent verbinding maakt met externe data en functies~\autocite{MCPSpec2026}. Ook Microsoft Dataverse, de databank onder het Power Platform, kan als MCP-server worden aangesproken door AI-clients~\autocite{MicrosoftDataverseMCP2026}.
 
-\subsection{Casus: Flowkify en Sarah}
+\subsection{Casus: Flowkify en Sara}
 
-Flowkify beschikt over Sarah, een eigen MCP-server die de tijdsregistratie- en projectdata van het bedrijf ontsluit. Sarah draait op Azure Container Apps, is gekoppeld aan de Power Platform-omgeving van Flowkify en gebruikt Dataverse als onderliggende databank. Een eerste versie van Sarah is al in gebruik. Medewerkers van Flowkify voeren dagelijks terugkerende taken uit in Dataverse. De co-promotor levert een lijst van die taken aan in november 2026, omdat het bedrijf op dat moment druk bezet is. Dit voorstel legt daarom de selectiecriteria en de meetopzet vast, en de concrete taken worden opgenomen in het finale voorstel. \todo{voeg de takenlijst toe zodra M.\ van Dun ze bezorgd heeft (verwacht in november 2026)}
+Flowkify beschikt over Sara, een eigen MCP-server die de tijdsregistratie- en projectdata van het bedrijf ontsluit. Sara draait op Azure Container Apps, is gekoppeld aan de Power Platform-omgeving van Flowkify en gebruikt Dataverse als onderliggende databank. Een eerste versie van Sara is al in gebruik. Medewerkers van Flowkify voeren terugkerende taken uit in Dataverse rond tijdsregistratie, planning en projectmanagement. De co-promotor leverde een lijst van zestien taken aan (M.\ van Dun, persoonlijke communicatie, 2 november 2026), die zonder uitzondering werken op de eigen Dataverse-tabellen van Flowkify. Standaardtabellen uit het Common Data Model worden niet gebruikt. Taken 1 tot en met 8 worden vandaag al door Sara ondersteund; voor taken 9 tot en met 16, met meer schrijftaken en vragen over meerdere tabellen heen, moeten de tools nog gebouwd worden (tabel~\ref{tab:taken}).
+
+\begin{table*}[t]
+  \centering
+  \small
+  \begin{tabular}{@{}r p{5.6cm} p{2.9cm} l l@{}}
+    \hline
+    \# & Taak & Wie & Frequentie & Type \\
+    \hline
+    \multicolumn{5}{@{}l}{\emph{Vandaag al ondersteund door Sara}} \\
+    1 & Uren registreren op een project & Alle medewerkers & Dagelijks & Schrijven \\
+    2 & Eigen gelogde uren van de voorbije week controleren & Alle medewerkers & Wekelijks & Lezen \\
+    3 & Geplande uren en allocaties voor de komende week bekijken & Medewerkers, projectleider & Wekelijks & Lezen \\
+    4 & Overuren van de lopende maand opvragen & Medewerkers, zaakvoerder & Maandelijks & Lezen \\
+    5 & Bezettingsgraad opvragen en vergelijken met de target & Zaakvoerder, projectleider & Maandelijks & Lezen \\
+    6 & Resterend verlofsaldo en eerstvolgende feestdag opvragen & Alle medewerkers & Ad hoc & Lezen \\
+    7 & Budget, budgetstatus en facturatiestatus van een project opvragen & Projectleider, zaakvoerder & Wekelijks & Lezen \\
+    8 & Weekoverzicht: gelogd versus gepland per medewerker & Zaakvoerder & Wekelijks & Lezen \\
+    \hline
+    \multicolumn{5}{@{}l}{\emph{Voorgesteld, tools nog te bouwen}} \\
+    9 & Gelogde uren corrigeren of verwijderen & Alle medewerkers & Ad hoc & Schrijven \\
+    10 & Verlof aanvragen voor een periode & Alle medewerkers & Ad hoc & Schrijven \\
+    11 & Medewerker inplannen op een project & Projectleider & Wekelijks & Schrijven \\
+    12 & Capaciteit zoeken: wie heeft volgende week nog X uur vrij? & Projectleider & Wekelijks & Lezen \\
+    13 & Ontbrekende uren signaleren & Zaakvoerder & Wekelijks & Lezen \\
+    14 & Budgetverbruik en prognose per project & Projectleider & Wekelijks & Lezen \\
+    15 & Facturatieoverzicht: wat is klaar om te factureren? & Zaakvoerder & Maandelijks & Lezen \\
+    16 & Nieuw project of nieuwe klant aanmaken & Zaakvoerder & Ad hoc & Schrijven \\
+    \hline
+  \end{tabular}
+  \caption{De zestien terugkerende taken van Flowkify (bron: M.\ van Dun, persoonlijke communicatie, 2 november 2026; omschrijvingen ingekort).}
+  \label{tab:taken}
+\end{table*}
 
 \subsection{Probleemstelling}
 
-Of een AI-assistent op basis van Sarah deze taken sneller, correcter en goedkoper uitvoert dan een medewerker, is niet gemeten. \todo{bevestig met M.\ van Dun dat hierover nog geen gemeten cijfers bestaan} Manuele gegevensinvoer is bovendien foutgevoelig~\autocite{BarchardPace2011}. Zonder gemeten cijfers kan Flowkify niet onderbouwd beslissen of, en voor welke taken, de assistent ingezet wordt. Dat risico is reëel: de literatuur toont dat het effect van AI-assistenten sterk afhangt van de taak en de ervaring van de gebruiker, en dat sommige studies zelfs een vertraging meten~\autocite{BeckerEtAl2025}.
+Of een AI-assistent op basis van Sara deze taken sneller, correcter en goedkoper uitvoert dan een medewerker, is niet gemeten. Flowkify registreert vandaag enkel de gewerkte uren in Dataverse; hoe lang de taken zelf duren, wordt niet bijgehouden (M.\ van Dun, persoonlijke communicatie, 2 november 2026). Manuele gegevensinvoer is bovendien foutgevoelig~\autocite{BarchardPace2011}. Zonder gemeten cijfers kan Flowkify niet onderbouwd beslissen of, en voor welke taken, de assistent ingezet wordt. Dat risico is reëel: de literatuur toont dat het effect van AI-assistenten sterk afhangt van de taak en de ervaring van de gebruiker, en dat sommige studies zelfs een vertraging meten~\autocite{BeckerEtAl2025}.
 
 \subsection{Doelgroep}
 
-De doelgroep bestaat uit de medewerkers van Flowkify die de taken uitvoeren, de ontwikkelaars die Sarah beheren en de beslissers die bepalen of een MCP-assistent in de werking wordt opgenomen.
+De doelgroep bestaat uit de medewerkers van Flowkify die de taken uitvoeren, de ontwikkelaars die Sara beheren en de beslissers die bepalen of een MCP-assistent in de werking wordt opgenomen.
 
 \subsection{Onderzoeksvraag}
 
 De centrale onderzoeksvraag luidt:
 
-\noindent\emph{In welke mate beïnvloedt een MCP-gebaseerde AI-assistent de snelheid, nauwkeurigheid en kosten van terugkerende Dataverse-taken bij Flowkify, in vergelijking met manuele uitvoering?}
+\noindent\emph{In welke mate verbetert een MCP-gebaseerde AI-assistent de snelheid, nauwkeurigheid en kosten van terugkerende taken rond tijdsregistratie, planning en projectmanagement in Dataverse, in vergelijking met manuele uitvoering?}
 
 De volgende deelvragen helpen om deze vraag te beantwoorden. Deelvragen 1 tot en met 3 behoren tot het probleemdomein, deelvragen 4 tot en met 6 tot het oplossingsdomein.
 
 \begin{enumerate}
-  \item Welke terugkerende Dataverse-taken voeren medewerkers van Flowkify dagelijks uit, hoe vaak komen ze voor en hoe complex zijn ze?
+  \item Welke terugkerende taken rond tijdsregistratie, planning en projectmanagement voeren medewerkers van Flowkify uit in Dataverse, hoe vaak komen ze voor en hoe complex zijn ze?
   \item Wat zijn voor die taken de huidige doorlooptijd, foutenlast en kost zonder assistent (de nulmeting)?
   \item Aan welke eisen op het vlak van correctheid, rechten en traceerbaarheid moet de uitvoering van die taken voldoen?
-  \item Hoe ontsluit een MCP-server zoals Sarah data en acties uit Dataverse voor een LLM-assistent en welke beperkingen en risico's beschrijft de literatuur?
+  \item Hoe ontsluit een MCP-server zoals Sara data en acties uit Dataverse voor een LLM-assistent en welke beperkingen en risico's beschrijft de literatuur?
   \item Hoe verschillen snelheid, nauwkeurigheid en kost tussen uitvoering via de assistent en uitvoering zonder assistent voor dezelfde taken, gemeten met dezelfde acceptatiecriteria, en hoe hangt dat verschil af van de complexiteit van de taak?
   \item Onder welke voorwaarden is het inzetten van de assistent voor Flowkify kwalitatief en economisch verantwoord?
 \end{enumerate}
@@ -52,7 +84,7 @@ Het concrete eindresultaat bestaat uit drie delen: (1) een meetharnas als proof-
 
 \subsection{Afbakening ten opzichte van de stage}
 
-De stageopdracht bij Flowkify bestaat uit het verder uitbouwen van Sarah: nieuwe tools en endpoints, een uitgebreidere koppeling met Dataverse, opvolging van de deployment en documentatie. De bachelorproef bouwt Sarah niet verder uit. Ze meet en evalueert het effect van een MCP-assistent op bestaande, terugkerende taken. De eigen bijdrage bestaat uit de takenselectie, de acceptatiecriteria, het meetharnas, het experiment en de kostenanalyse. Het slagen voor de stage en voor de bachelorproef is dus onafhankelijk van elkaar. Omdat Sarah tijdens de stage evolueert, wordt de versie die in het experiment wordt gebruikt vastgelegd (zie sectie~\ref{sec:methodologie}).
+De stageopdracht bij Flowkify bestaat uit het verder uitbouwen van Sara: nieuwe tools en endpoints, een uitgebreidere koppeling met Dataverse, opvolging van de deployment en documentatie. De tools voor taken 9 tot en met 16 (tabel~\ref{tab:taken}) worden tijdens de stage gebouwd. De bachelorproef zelf bouwt Sara niet verder uit: ze meet en evalueert het effect van een MCP-assistent op terugkerende taken met een vastgelegde Sara-versie die alle zestien tools bevat. De eigen bijdrage bestaat uit de takenclassificatie, de acceptatiecriteria, het meetharnas, het experiment en de kostenanalyse. Omdat Sara tijdens de stage evolueert, wordt de versie die in het experiment wordt gebruikt vastgelegd (zie sectie~\ref{sec:methodologie}). Het experiment start pas wanneer die versie klaar is; de planning houdt daar rekening mee.
 
 %---------- Stand van zaken ---------------------------------------------------
 
@@ -67,7 +99,7 @@ Manuele gegevensinvoer is foutgevoelig. In een experiment met 195 deelnemers lev
 
 MCP is een open protocol waarbij hosts (LLM-toepassingen) via clients verbinden met servers die context en mogelijkheden aanbieden. Berichten verlopen via JSON-RPC~2.0. Servers kunnen \emph{resources} (data), \emph{prompts} (sjabloonberichten) en \emph{tools} (functies die het model kan uitvoeren) aanbieden~\autocite{MCPSpec2026}. De specificatie vereist dat hosts expliciete toestemming van de gebruiker krijgen voordat een tool wordt aangeroepen, omdat tools als willekeurige code-uitvoering beschouwd worden~\autocite{MCPSpec2026}.
 
-Dataverse kan zelf als MCP-server optreden en biedt tools zoals \texttt{read\_query}, \texttt{create\_record} en \texttt{update\_record} aan clients als Copilot Studio, GitHub Copilot en Claude~\autocite{MicrosoftDataverseMCP2026}. Volgens dezelfde documentatie worden de Dataverse MCP-tools sinds 15 december 2025 aangerekend wanneer AI-agents buiten Copilot Studio ze gebruiken, tenzij bepaalde licenties van toepassing zijn~\autocite{MicrosoftDataverseMCP2026}. Of dit ook geldt voor een eigen server zoals Sarah moet nog nagegaan worden. \todo{controleer met Flowkify of de Dataverse MCP-facturatie van toepassing is op Sarah}
+Dataverse kan zelf als MCP-server optreden en biedt tools zoals \texttt{read\_query}, \texttt{create\_record} en \texttt{update\_record} aan clients als Copilot Studio, GitHub Copilot en Claude~\autocite{MicrosoftDataverseMCP2026}. Volgens dezelfde documentatie worden de Dataverse MCP-tools sinds 15 december 2025 aangerekend wanneer AI-agents buiten Copilot Studio ze gebruiken, tenzij bepaalde licenties van toepassing zijn~\autocite{MicrosoftDataverseMCP2026}. Of dit ook geldt voor een eigen server zoals Sara moet nog nagegaan worden. \todo{controleer met Flowkify of de Dataverse MCP-facturatie van toepassing is op Sara}
 
 \subsection{Effect van AI-assistenten op snelheid en kwaliteit}
 
@@ -87,7 +119,7 @@ Twee elementen uit deze studies sturen het ontwerp van dit onderzoek: de taakcom
 
 \subsection{Kostenmodel}
 
-De kost van een LLM wordt aangerekend per miljoen invoer- en uitvoertokens, met een verschillende prijs per model~\autocite{AnthropicPricing2026}. Meer rekenwerk levert niet vanzelf betere resultaten op: in een vergelijking van zeven agentconfiguraties over drie herhalingen haalde een configuratie die 4,34 keer zoveel tokens verbruikte een lagere gemiddelde nauwkeurigheid dan de eenvoudigste opzet~\autocite{FuEtAl2026}. Dit onderzoek meet nauwkeurigheid en tokenverbruik daarom samen. Bovenop de tokenkost komen de eventuele Dataverse MCP-facturatie, de hostingkost van Sarah op Azure Container Apps en de arbeidskost van de medewerker die de opdracht formuleert en het resultaat controleert.
+De kost van een LLM wordt aangerekend per miljoen invoer- en uitvoertokens, met een verschillende prijs per model~\autocite{AnthropicPricing2026}. Meer rekenwerk levert niet vanzelf betere resultaten op: in een vergelijking van zeven agentconfiguraties over drie herhalingen haalde een configuratie die 4,34 keer zoveel tokens verbruikte een lagere gemiddelde nauwkeurigheid dan de eenvoudigste opzet~\autocite{FuEtAl2026}. Dit onderzoek meet nauwkeurigheid en tokenverbruik daarom samen. Bovenop de tokenkost komen de eventuele Dataverse MCP-facturatie, de hostingkost van Sara op Azure Container Apps en de arbeidskost van de medewerker die de opdracht formuleert en het resultaat controleert.
 
 \subsection{Meten van tijd}
 
@@ -104,13 +136,13 @@ Het onderzoek bestaat uit een nulmeting en een gepaard experiment in een testomg
 
 \subsection{Fase 1: takenselectie en nulmeting (deelvragen 1 t.e.m.\ 3)}
 
-De co-promotor levert in november 2026 een lijst van dagelijkse taken aan. Uit die lijst worden minstens vijf taken geselecteerd die terugkerend, afgebakend en controleerbaar zijn. Elke taak wordt geclassificeerd volgens complexiteit, bijvoorbeeld op basis van het aantal stappen, het aantal betrokken Dataverse-tabellen en het onderscheid tussen opvragen en wijzigen, zodat zowel eenvoudige als complexere taken aan bod komen. Per taak worden acceptatiecriteria vastgelegd, bijvoorbeeld welke velden van welke Dataverse-records na uitvoering welke waarde moeten hebben.
+Het onderzoek omvat alle zestien taken uit tabel~\ref{tab:taken}. Elke taak wordt geclassificeerd volgens complexiteit op basis van het aantal stappen, het aantal betrokken Dataverse-tabellen en het onderscheid tussen lezen en schrijven, zodat eenvoudige en complexere taken afzonderlijk geanalyseerd kunnen worden. Per taak wordt vooraf het juiste resultaat vastgelegd via een directe Dataverse-query. Bij schrijftaken staat de juiste rij met alle velden correct in Dataverse. Een taak geldt als afgewerkt wanneer het resultaat juist is zonder dat de gebruiker het nog moet nakijken of corrigeren (M.\ van Dun, persoonlijke communicatie, 2 november 2026). Schrijftaken worden uitgevoerd in een testomgeving.
 
-Daarna volgt de nulmeting: dezelfde taken worden uitgevoerd zonder assistent. Volgens de co-promotor kan dit door oude processen opnieuw uit te voeren of door de MCP tijdelijk niet te gebruiken (M.\ van Dun, persoonlijke communicatie, \todo{datum}). Gemeten worden de doorlooptijd per uitvoering en het aantal fouten volgens de acceptatiecriteria. \emph{Deliverable}: takenselectie met complexiteitsclassificatie, acceptatiecriteria en nulmeting.
+Daarna volgt de nulmeting: dezelfde taken worden uitgevoerd zonder assistent. Die nulmeting is noodzakelijk, omdat Flowkify de duur van de taken vandaag niet meet (M.\ van Dun, persoonlijke communicatie, 2 november 2026). Volgens de co-promotor kan dit door oude processen opnieuw uit te voeren of door de MCP tijdelijk niet te gebruiken (M.\ van Dun, persoonlijke communicatie, \todo{datum}). Gemeten worden de doorlooptijd per uitvoering en het aantal fouten volgens de acceptatiecriteria. \emph{Deliverable}: takenselectie met complexiteitsclassificatie, acceptatiecriteria en nulmeting.
 
 \subsection{Fase 2: meetharnas (deelvragen 4 en 5)}
 
-Een meetharnas wordt gebouwd in een testomgeving met synthetische testdata, zonder productiedata of persoonsgegevens. Het harnas zet de testomgeving voor elke uitvoering terug in een gekende begintoestand, registreert tijdstempels, vergelijkt de resulterende Dataverse-records automatisch met de verwachte records en logt het aantal ingevoerde en uitgevoerde tokens. De assistent is een LLM-client die via Sarah toegang heeft tot de testomgeving. Omdat Sarah tijdens de stage wordt uitgebreid, wordt de gebruikte versie vastgelegd (tag of commit) en blijft die ongewijzigd tijdens het experiment. \todo{kies samen met Flowkify het model, de client en de Sarah-versie} \emph{Deliverable}: werkend meetharnas met broncode in bijlage.
+Een meetharnas wordt gebouwd in een testomgeving met synthetische testdata, zonder productiedata of persoonsgegevens. Het harnas zet de testomgeving voor elke uitvoering terug in een gekende begintoestand, registreert tijdstempels, vergelijkt de resulterende Dataverse-records automatisch met de vooraf vastgelegde verwachte resultaten en logt het aantal ingevoerde en uitgevoerde tokens. Aan de kant van Sara voegt Flowkify logging toe van het aantal tool-aanroepen en hun duur (M.\ van Dun, persoonlijke communicatie, 2 november 2026); het harnas koppelt die logs aan elke uitvoering. De assistent is een LLM-client die via Sara toegang heeft tot de testomgeving. Omdat Sara tijdens de stage wordt uitgebreid, wordt de gebruikte versie vastgelegd (tag of commit) en blijft die ongewijzigd tijdens het experiment. \todo{kies samen met Flowkify het model, de client en de Sara-versie} \emph{Deliverable}: werkend meetharnas met broncode in bijlage.
 
 \subsection{Fase 3: experiment (deelvragen 5 en 6)}
 
@@ -120,8 +152,9 @@ De volgende maten worden gemeten:
 
 \begin{itemize}
   \item \textbf{Snelheid}: doorlooptijd per uitvoering in seconden, van start van de taak tot bevestigd resultaat.
-  \item \textbf{Nauwkeurigheid}: het aandeel uitvoeringen dat voldoet aan alle acceptatiecriteria, aangevuld met een indeling van de fouten per categorie. Daarnaast de voltooiingsgraad (\emph{completion rate}): het aandeel uitvoeringen waarin de assistent de taak zonder manuele tussenkomst afrondt, en de consistentie: het aandeel taken dat in alle herhalingen slaagt~\autocite{YaoEtAl2024}.
+  \item \textbf{Nauwkeurigheid}: het aandeel uitvoeringen dat voldoet aan alle acceptatiecriteria, aangevuld met een indeling van de fouten per categorie. Daarnaast de voltooiingsgraad (\emph{completion rate}): het aandeel uitvoeringen waarvan het resultaat juist is zonder dat de gebruiker het nog moet nakijken of corrigeren, en de consistentie: het aandeel taken dat in alle herhalingen slaagt~\autocite{YaoEtAl2024}.
   \item \textbf{Kosten}: kost per correct uitgevoerde taak, berekend als de som van arbeidskost (doorlooptijd $\times$ uurtarief), tokenkost, eventuele Dataverse MCP-facturatie en hostingkost, gedeeld door het aantal correcte uitvoeringen. Foutieve uitvoeringen verhogen zo de kost per correcte taak. \todo{vraag het interne uurtarief of een representatief tarief aan Flowkify}
+  \item \textbf{Procesmaat}: het aantal tool-aanroepen en hun duur per uitvoering in de assistentconditie, uit de logging van Sara. Dit helpt om verschillen in doorlooptijd te verklaren.
 \end{itemize}
 
 De succescriteria zijn vooraf vastgelegd: een verschil wordt pas als relevant beschouwd wanneer het betrouwbaarheidsinterval van het verschil in doorlooptijd of kost de nul niet bevat. \emph{Deliverable}: ruwe meetdata met logs in bijlage.
@@ -132,12 +165,13 @@ De metingen worden per taak gepaard vergeleken, en de resultaten worden naast el
 
 \subsection{Tools en planning}
 
-Het onderzoek gebruikt Sarah, een testomgeving voor Power Platform en Dataverse, een LLM-client, een meetharnas in een scripttaal naar keuze en analyse in Python of R. De planning volgt de tijdslijn van de bachelorproef:
+Het onderzoek gebruikt Sara, een testomgeving voor Power Platform en Dataverse, een LLM-client, een meetharnas in een scripttaal naar keuze en analyse in Python of R. De planning volgt de tijdslijn van de bachelorproef:
 
 \begin{itemize}
-  \item november 2026: takenlijst ontvangen van de co-promotor;
-  \item tot 22/01/2027: voorstel afwerken, taken selecteren en classificeren;
+  \item 2 november 2026: takenlijst ontvangen van de co-promotor; eind november 2026: overleg met de co-promotor, na toewijzing van de promotor;
+  \item tot 22/01/2027: voorstel afwerken, taken classificeren en acceptatiecriteria vastleggen;
   \item februari 2027: literatuurstudie en methodologie schrijven (draft op 01/03/2027), nulmeting uitvoeren, meetharnas bouwen;
+  \item uiterlijk begin maart 2027: tools voor taken 9 tot en met 16 klaar en Sara-versie vastgelegd;
   \item maart--april 2027: experiment uitvoeren;
   \item april 2027: analyse en schrijven (finale draft op 03/05/2027);
   \item mei 2027: afwerking, indienen op 28/05/2027 en voorbereiding van poster en verdediging.
@@ -151,7 +185,7 @@ Gezien de gemengde resultaten in de literatuur zijn de verwachtingen richtinggev
 
 \begin{enumerate}
   \item[H1] De assistent levert de grootste winst op het vlak van tijd. Die tijdswinst kan wel ten koste gaan van de nauwkeurigheid~\autocite{IpeirotisZheng2025}.
-  \item[H2] Eenvoudige taken worden vaker volledig en correct afgerond dan complexe taken, en gaan sneller. Dit sluit aan bij de bevinding dat eenvoudigere taken vaker zelfstandig lukken~\autocite{XuEtAl2024}.
+  \item[H2] Eenvoudige taken (lezen op één tabel) worden vaker volledig en correct afgerond dan complexe taken (schrijven, of vragen over meerdere tabellen), en gaan sneller. Dit sluit aan bij de bevinding dat eenvoudigere taken vaker zelfstandig lukken~\autocite{XuEtAl2024}.
   \item[H3] De tokenkost is klein ten opzichte van de arbeidskost, waardoor de kost per correcte taak voor eenvoudige taken daalt.
 \end{enumerate}
 
@@ -163,4 +197,4 @@ De resultaten worden gevisualiseerd in drie grafieken:
   \item een lijndiagram van de maandelijkse totale kost voor beide condities in functie van het aantal uitvoeringen per maand (x-as), waarop het break-evenpunt zichtbaar is.
 \end{itemize}
 
-Indien de verwachtingen bevestigd worden, kan Flowkify de assistent verantwoord inzetten voor eenvoudige taken en voor complexe taken enkel met menselijke controle. De meerwaarde voor Flowkify is een onderbouwde beslissing op basis van eigen cijfers, aangevuld met een herbruikbaar meetharnas dat bij nieuwe tools van Sarah opnieuw kan worden uitgevoerd. Wijken de resultaten af, dan is het net interessant om te onderzoeken waarom, bijvoorbeeld door de foutcategorieën te analyseren.
+Indien de verwachtingen bevestigd worden, kan Flowkify de assistent verantwoord inzetten voor eenvoudige taken en voor complexe taken enkel met menselijke controle. De meerwaarde voor Flowkify is een onderbouwde beslissing op basis van eigen cijfers, aangevuld met een herbruikbaar meetharnas dat bij nieuwe tools van Sara opnieuw kan worden uitgevoerd. Wijken de resultaten af, dan is het net interessant om te onderzoeken waarom, bijvoorbeeld door de foutcategorieën te analyseren.
