@@ -121,6 +121,20 @@ Zoekvraag: bestaat er een studie die een LLM/MCP-agent die acties uitvoert in ee
 
 Bekeken, niet gebruikt: CRM-Agent-Bench (Banerjee e.a., arXiv 2610.32004; Salesforce): agents wijzigen records in synthetische CRM, geen menselijke tijdsbaseline. CRMArena (Huang e.a., NAACL 2025) en RevOpsBench (2026): benchmarks zonder mensvergelijking, niet geopend.
 
+### Citation-check voorstel (2026-12-06)
+
+`research-desk:citation-check` met `verify_bibtex` (lokale reference-lookup) op 30 entries: 29 verified, 1 mismatch (NguyenEtAl2026: enkel naamvolgorde, OpenAlex "Nguyen Ngoc Bach"; zelfde paper). Webbronnen zelf geopend: MCPSpec2026 (JSON-RPC 2.0, hosts/clients/servers, resources/prompts/tools, "explicit user consent before invoking any tool", "arbitrary code execution"), MicrosoftDataverseMCP2026 (tools en clients), AnthropicPricing2026 (prijs per MTok per model). Steun per zin nagekeken tegen dit logboek en, waar nodig, het abstract van de nieuwste versie.
+
+Aangepast na de check:
+- NoyZhang2023: cijfers (n=453, -40% tijd, +18% kwaliteit) nu bevestigd via het abstract (OpenAlex).
+- IpeirotisZheng2025 (v4): deelnemers zijn professionals én masterstudenten; het verschil 46% vs 64% is niet significant (p = 0,08). Beide toegevoegd in de tekst.
+- FuEtAl2026: "zeven configuraties" = zes multi-agentconfiguraties + de single-agentreferentie (abstract v2); ChatEval 4,34x tokens, lagere nauwkeurigheid. Klopt.
+- DoshiEtAl2026: bijzin "wat in een bedrijfscontext onaanvaardbaar is" geschrapt (niet in de notitie).
+- Zin over afhankelijkheid van taak en ervaring: BrynjolfssonEtAl2023 toegevoegd naast BeckerEtAl2025.
+- Datum 15 december 2025 van de Dataverse MCP-facturatie staat op de FAQ-pagina: nieuwe entry MicrosoftDataverseMCPFAQ2026 (learn.microsoft.com/.../data-platform-mcp-faq, geopend 2026-12-06).
+- Gepubliceerde versies i.p.v. preprints: YaoEtAl2024 → ICLR 2025, XuEtAl2024 → NeurIPS 2025 (pp. 10291-10321, DOI 10.52202/085713-0315, alle 21 auteurs), DrouinEtAl2024 → ICML 2024 (PMLR 235). Inhoud gelezen in de arXiv-versie.
+- Blijft partial: LacityWillcocks2016 (OpenAlex kent enkel de repositoryversie van 2015).
+
 ## Open: overige kandidaten (niet geopend)
 
 Doel: een kwalitatieve bron die aantoont dat terugkerende administratieve of data-invoertaken tijd en fouten kosten. Kandidaten, **niet geopend of niet bruikbaar**:
