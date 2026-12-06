@@ -135,6 +135,8 @@ Aangepast na de check:
 - Gepubliceerde versies i.p.v. preprints: YaoEtAl2024 → ICLR 2025, XuEtAl2024 → NeurIPS 2025 (pp. 10291-10321, DOI 10.52202/085713-0315, alle 21 auteurs), DrouinEtAl2024 → ICML 2024 (PMLR 235). Inhoud gelezen in de arXiv-versie.
 - Blijft partial: LacityWillcocks2016 (OpenAlex kent enkel de repositoryversie van 2015).
 
+Inkorting voorstel (2026-12-06, richtlijn briefing: "3-5 pagina's"): het voorstel citeert nu 18 bronnen (6 pagina's incl. referenties). Niet meer geciteerd maar behouden in `voorstel.bib` voor de literatuurstudie van de thesis: Dillon, Doshi, Drouin, Flechsig, Fu, Hou, Ishida, Kirmayr, Knorr, Laskar, Microsoft-FAQ, Mohammadi, Peng, Syed, Wang (2024), Wang (2026).
+
 ## Open: overige kandidaten (niet geopend)
 
 Doel: een kwalitatieve bron die aantoont dat terugkerende administratieve of data-invoertaken tijd en fouten kosten. Kandidaten, **niet geopend of niet bruikbaar**:
