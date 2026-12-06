@@ -108,6 +108,19 @@ Niet opgenomen: BEAVER (arXiv 2409.02038, enterprise text-to-SQL-benchmark; prep
 | arxiv 2610.30485 | Li e.a. (2026), "Why Bother Me Again? Benchmarking Personal Agent Memory for Interaction Preferences" | Geopend; over agents die te vaak bevestiging vragen; preprint; zijdelings relevant voor de assistentconditie |
 | lutpub.lut.fi/handle/10024/171792 | LUT-repository (Finland) | Niet te openen (anti-bot); titel onbekend |
 
+### Zesde ronde: onderzoekshiaat (2026-12-06)
+
+Zoekvraag: bestaat er een studie die een LLM/MCP-agent die acties uitvoert in een bedrijfssysteem vergelijkt met manuele uitvoering op tijd, nauwkeurigheid of kost? Gezocht met Research Desk `search_works` (OpenAlex) en WebSearch. Gebruikt in sectie Onderzoekshiaat; de `\todo` daar is weg.
+
+| Sleutel | Domein | Kerninzicht | Status | CRAAP |
+|---|---|---|---|---|
+| VishwakarmaEtAl2025 | oplossing | EnterpriseBench (500 taken, gesimuleerd bedrijf, o.a. CRM): mensen 70% correct maar gem. 8 min 30 s per taak vs 50 s met agent (sectie 5) | DOI 10.18653/v1/2025.emnlp-main.466, PDF gelezen (pdftotext) | Peer-reviewed (EMNLP 2025); sandbox, synthetische data, geen kosten |
+| CristescuEtAl2025 | oplossing | UI-CUBE: mocks van Salesforce, SAP, Workday; eenvoudig 97,9% mens vs 67-85% agents, complex 61,2% vs 9-19% (abstract) | arXiv 2511.17131, `verify_reference` verified, HTML gelezen | Preprint; auteurs van UiPath (vendor, belang bij automatisering); geen MCP, geen kosten |
+| NguyenEtAl2026 | oplossing | Multi-agent LLM vs mensen bij opzoeken van info over systemen van een 3D-printdemonstratiefabriek: beste model (Claude Sonnet 4) 94,1% vs 62,2% mensen, kortere tijd; enkel lezen; beste mensen beter dan alle modellen | DOI 10.1007/s00170-026-19467-7 (OpenAlex: auteursnaam als "Nguyen Ngoc Bach"); preprint Research Square rs-9860546 v1 gelezen, gepubliceerde versie open access | Peer-reviewed (Int J Adv Manuf Technol 2026); domein productie, enkel lezen |
+| FernandesEtAl2026 | oplossing | MCP-chatbot voor blockchain-traceerbaarheid (agro-food); proof of concept bewijst technische haalbaarheid | DOI 10.1016/j.procs.2026.03.046, enkel abstract gelezen (ScienceDirect via Firecrawl) | Peer-reviewed (Procedia CS 278, 742-750); haalbaarheid, geen vergelijking met manueel werk in abstract |
+
+Bekeken, niet gebruikt: CRM-Agent-Bench (Banerjee e.a., arXiv 2610.32004; Salesforce): agents wijzigen records in synthetische CRM, geen menselijke tijdsbaseline. CRMArena (Huang e.a., NAACL 2025) en RevOpsBench (2026): benchmarks zonder mensvergelijking, niet geopend.
+
 ## Open: overige kandidaten (niet geopend)
 
 Doel: een kwalitatieve bron die aantoont dat terugkerende administratieve of data-invoertaken tijd en fouten kosten. Kandidaten, **niet geopend of niet bruikbaar**:
