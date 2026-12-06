@@ -1,4 +1,7 @@
-# Lokale Claude-instellingen en Office-lockbestanden
-.claude/settings.local.json
+# AI-tooling (Claude Code: instellingen, skills, worktrees, instructies)
+.claude/
+CLAUDE.md
+AGENTS.md
+
+# Office-lockbestanden
 ~$*
-.claude/worktrees/
