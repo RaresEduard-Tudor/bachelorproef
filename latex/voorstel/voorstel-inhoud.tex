@@ -9,7 +9,7 @@ Large language models (LLM's) worden steeds vaker ingezet als assistent die acti
 
 Flowkify heeft met Sara een eigen MCP-server die de tijdsregistratie- en projectdata van het bedrijf in Dataverse ontsluit; een eerste versie is in gebruik. Medewerkers registreren hun uren manueel: op het einde van de dag noteert elke medewerker zijn uren in de PSA-toepassing (\emph{professional services automation}) van Flowkify, een Power App die met dezelfde Dataverse-databank verbonden is als Sara (M.\ van Dun, persoonlijke communicatie, 25 november 2026). Bij het registreren van uren verandert Sara dus enkel het invoerkanaal. Verlof staat daarnaast in een apart HR-systeem, maar Sara is enkel met de PSA verbonden, dus de PSA is in dit onderzoek de enige bron.
 
-De co-promotor leverde zestien terugkerende taken aan rond tijdsregistratie, planning en projectmanagement, allemaal op de eigen Dataverse-tabellen van Flowkify (M.\ van Dun, persoonlijke communicatie, 2 november 2026). Sara ondersteunt er vandaag acht (tabel~\ref{tab:taken}). De tools voor de andere acht, met meer schrijftaken en vragen over meerdere tabellen (onder meer uren corrigeren, verlof aanvragen en medewerkers inplannen), worden tijdens de stage gebouwd.
+De co-promotor leverde zestien terugkerende taken aan rond tijdsregistratie, planning en projectmanagement, allemaal op de eigen Dataverse-tabellen van Flowkify (M.\ van Dun, persoonlijke communicatie, 2 november 2026). Elke taak krijgt een prioriteit (tabel~\ref{tab:taken}). De acht taken die Sara vandaag ondersteunt, hebben hoge prioriteit; de andere acht, met meer schrijftaken en vragen over meerdere tabellen, hebben lage prioriteit omdat hun tools pas tijdens de stage gebouwd worden.
 
 \begin{table*}[t]
   \centering
@@ -18,6 +18,7 @@ De co-promotor leverde zestien terugkerende taken aan rond tijdsregistratie, pla
     \hline
     \# & Taak & Wie & Frequentie & Type \\
     \hline
+    \multicolumn{5}{@{}l}{\emph{Hoge prioriteit: Sara ondersteunt de taak al}} \\
     1 & Uren registreren op een project & Alle medewerkers & Dagelijks & Schrijven \\
     2 & Eigen gelogde uren van de voorbije week controleren & Alle medewerkers & Wekelijks & Lezen \\
     3 & Geplande uren en allocaties voor de komende week bekijken & Medewerkers, projectleider & Wekelijks & Lezen \\
@@ -27,8 +28,18 @@ De co-promotor leverde zestien terugkerende taken aan rond tijdsregistratie, pla
     7 & Budget, budgetstatus en facturatiestatus van een project opvragen & Projectleider, zaakvoerder & Wekelijks & Lezen \\
     8 & Weekoverzicht: gelogd versus gepland per medewerker & Zaakvoerder & Wekelijks & Lezen \\
     \hline
+    \multicolumn{5}{@{}l}{\emph{Lage prioriteit: tools nog te bouwen}} \\
+    9 & Gelogde uren corrigeren of verwijderen & Alle medewerkers & Ad hoc & Schrijven \\
+    10 & Verlof aanvragen voor een periode & Alle medewerkers & Ad hoc & Schrijven \\
+    11 & Medewerker inplannen op een project & Projectleider & Wekelijks & Schrijven \\
+    12 & Capaciteit zoeken: wie heeft volgende week nog X uur vrij? & Projectleider & Wekelijks & Lezen \\
+    13 & Ontbrekende uren signaleren & Zaakvoerder & Wekelijks & Lezen \\
+    14 & Budgetverbruik en prognose per project & Projectleider & Wekelijks & Lezen \\
+    15 & Facturatieoverzicht: wat is klaar om te factureren? & Zaakvoerder & Maandelijks & Lezen \\
+    16 & Nieuw project of nieuwe klant aanmaken & Zaakvoerder & Ad hoc & Schrijven \\
+    \hline
   \end{tabular}
-  \caption{De acht taken die Sara vandaag ondersteunt (bron: M.\ van Dun, persoonlijke communicatie, 2 november 2026; omschrijvingen ingekort).}
+  \caption{De zestien terugkerende taken van Flowkify, per prioriteit (bron: M.\ van Dun, persoonlijke communicatie, 2 november 2026; omschrijvingen ingekort).}
   \label{tab:taken}
 \end{table*}
 
@@ -55,7 +66,7 @@ Deelvragen 1 tot en met 3 behoren tot het probleemdomein, deelvragen 4 tot en me
 
 Het eindresultaat bestaat uit (1) een meetharnas als proof of concept dat een vaste takenset herhaalbaar met en zonder assistent laat uitvoeren en alle metingen registreert, (2) een meetrapport met de nulmeting en de vergelijking per taak en (3) een onderbouwde aanbeveling voor Flowkify. De bachelorproef is geslaagd als voor elke geselecteerde taak doorlooptijd, nauwkeurigheid en kost gemeten zijn met het vooraf vastgelegde aantal herhalingen en elke deelvraag een onderbouwd antwoord krijgt.
 
-De stage bouwt Sara verder uit; de bachelorproef bouwt geen tools en meet het effect met een vastgelegde Sara-versie. Taken 1 tot en met 8 vormen de verplichte kern, taken 9 tot en met 16 komen erbij voor zover hun tools vóór de start van het experiment klaar zijn. Zo hangt het slagen van de bachelorproef niet af van de stageplanning. De eigen bijdrage bestaat uit de takenclassificatie, de acceptatiecriteria, het meetharnas, het experiment en de kostenanalyse.
+De stage bouwt Sara verder uit; de bachelorproef bouwt geen tools en meet het effect met een vastgelegde Sara-versie. Taken met hoge prioriteit worden in elk geval gemeten; taken met lage prioriteit komen erbij voor zover hun tools vóór de start van het experiment klaar zijn. Zo hangt het slagen van de bachelorproef niet af van de stageplanning. De takenlijst ligt niet vast: in overleg met de co-promotor kan een taak erbij komen, wegvallen of van prioriteit wisselen. De eigen bijdrage bestaat uit de takenclassificatie, de acceptatiecriteria, het meetharnas, het experiment en de kostenanalyse.
 
 %---------- Stand van zaken ---------------------------------------------------
 
@@ -86,7 +97,7 @@ Het onderzoek bestaat uit een nulmeting en een gepaard experiment, naar het voor
 
 \subsection{Fase 1: takenset en nulmeting (deelvragen 1 t.e.m.\ 3)}
 
-Deelvraag 1 wordt beantwoord met een documentanalyse van de takenlijst en een semigestructureerd interview met de co-promotor en enkele medewerkers over frequentie, uitvoerders en stappen per taak. Elke taak wordt geclassificeerd volgens complexiteit: het aantal stappen, het aantal Dataverse-tabellen en lezen of schrijven. Per taak komen er meerdere varianten, bijvoorbeeld met een ander project of een andere periode, elk met een juist resultaat dat vooraf via een directe Dataverse-query is vastgelegd. Zo kan een deelnemer een antwoord niet uit het hoofd geven. Een taak geldt als afgewerkt wanneer het resultaat meteen juist is, zodat de gebruiker het niet hoeft te corrigeren (M.\ van Dun, persoonlijke communicatie, 2 november 2026).
+Deelvraag 1 wordt beantwoord met een documentanalyse van de takenlijst en een semigestructureerd interview met de co-promotor en enkele medewerkers over frequentie, uitvoerders en stappen per taak; daarbij worden ook de prioriteiten bevestigd of herzien. Elke taak wordt geclassificeerd volgens complexiteit: het aantal stappen, het aantal Dataverse-tabellen en lezen of schrijven. Per taak komen er meerdere varianten, bijvoorbeeld met een ander project of een andere periode, elk met een juist resultaat dat vooraf via een directe Dataverse-query is vastgelegd. Zo kan een deelnemer een antwoord niet uit het hoofd geven. Een taak geldt als afgewerkt wanneer het resultaat meteen juist is, zodat de gebruiker het niet hoeft te corrigeren (M.\ van Dun, persoonlijke communicatie, 2 november 2026).
 
 Voor deelvraag 3 worden de beveiligingsrollen in Dataverse en de logging van Sara geanalyseerd: per taak wordt vastgelegd welke rechten nodig zijn en of elke actie in de logs terug te vinden is. Die eisen komen samen met de correctheid in de acceptatiecriteria. Deelvraag 2 wordt beantwoord met de nulmeting: de taken worden zonder assistent uitgevoerd, door de oude werkwijze te volgen, en per uitvoering worden doorlooptijd en fouten geregistreerd. \emph{Deliverable}: takenset met classificatie, acceptatiecriteria en nulmeting.
 
@@ -113,9 +124,9 @@ Een verschil geldt als relevant wanneer het betrouwbaarheidsinterval van het ver
 
 De metingen worden per taak gepaard vergeleken, apart voor eenvoudige en complexe taken: voor doorlooptijd en kost mediaan en interkwartielafstand met een Wilcoxon signed-rank test en een effectgrootte met bootstrap-interval, voor nauwkeurigheid de McNemar-test. Uit de kost per correcte taak en de frequentie uit fase 1 volgt het break-evenpunt. \emph{Deliverable}: meetrapport en aanbeveling.
 
-\subsection{Planning}
+\subsection{Tools en planning}
 
-Tot 22/01/2027: voorstel afwerken, taken classificeren en met Flowkify over de testomgeving beslissen. Februari 2027: nulmeting, meetharnas en draft (01/03/2027). Begin maart 2027: Sara-versie vastgelegd. Maart en april 2027: experiment en analyse (finale draft 03/05/2027). Mei 2027: afwerking en indienen op 28/05/2027.
+Het onderzoek gebruikt Sara, een testomgeving of testprojecten in de PSA, een LLM-client, een meetharnas in een scripttaal naar keuze en analyse in Python of R. Tot 22/01/2027: voorstel afwerken, taken classificeren en met Flowkify over de testomgeving beslissen. Februari 2027: nulmeting, meetharnas en draft (01/03/2027). Begin maart 2027: Sara-versie en takenset vastgelegd. Maart en april 2027: experiment en analyse (finale draft 03/05/2027). Mei 2027: afwerking en indienen op 28/05/2027.
 
 %---------- Verwachte resultaten ----------------------------------------------
 \section{Verwacht resultaat, conclusie}%
@@ -129,6 +140,12 @@ Gezien de gemengde resultaten in de literatuur zijn de verwachtingen richtinggev
   \item[H3] De tokenkost is klein ten opzichte van de arbeidskost, waardoor de kost per correcte taak voor eenvoudige taken daalt.
 \end{enumerate}
 
-De resultaten worden getoond in een boxplot van de doorlooptijd per taak en conditie, een staafdiagram van de voltooiingsgraad met betrouwbaarheidsintervallen en een lijndiagram van de maandelijkse totale kost in functie van het aantal uitvoeringen, waarop het break-evenpunt zichtbaar is.
+De resultaten worden in drie grafieken getoond:
+
+\begin{itemize}
+  \item een boxplot van de doorlooptijd (y-as: seconden per uitvoering; x-as: taak, gegroepeerd per complexiteit; kleur: conditie);
+  \item een staafdiagram van de voltooiingsgraad (y-as: percentage; x-as: taak; kleur: conditie) met betrouwbaarheidsintervallen;
+  \item een lijndiagram van de maandelijkse totale kost per conditie (y-as: euro per maand; x-as: aantal uitvoeringen per maand), waarop het break-evenpunt zichtbaar is.
+\end{itemize}
 
 Indien de verwachtingen bevestigd worden, kan Flowkify de assistent verantwoord inzetten voor eenvoudige taken, en voor complexe taken enkel met menselijke controle. Flowkify krijgt zo een beslissing op basis van eigen cijfers en een meetharnas dat bij nieuwe tools van Sara opnieuw kan draaien. Wijken de resultaten af, dan worden de oorzaken onderzocht via de foutcategorieën.
