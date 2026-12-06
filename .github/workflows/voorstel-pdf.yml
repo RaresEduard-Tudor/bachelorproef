@@ -6,6 +6,14 @@ on:
     paths: [ "latex/**", ".github/workflows/voorstel-pdf.yml" ]
   workflow_dispatch:
 
+# Two builds at once would race on the same release.
+concurrency:
+  group: voorstel-pdf
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -22,11 +30,17 @@ jobs:
     - name: Build the proposal
       run: docker run --rm -v "$PWD":/bp bpimg sh /bp/docker/render_thesis.sh voorstel
 
-    - uses: actions/upload-artifact@v7
-      with:
-        name: voorstel
-        path: |
-          latex/output/*.pdf
-          latex/output/*.log
-        if-no-files-found: error
-        retention-days: 7
+    # Fixed tag, only the PDF is replaced: a moving tag would break `git pull` locally.
+    - name: Publish the PDF as release
+      env:
+        GH_TOKEN: ${{ github.token }}
+        GH_REPO: ${{ github.repository }}
+      run: |
+        pdf=output/TudorRaresEduard-BPvoorstel.pdf
+        notes="Automatisch gebouwd uit commit $GITHUB_SHA op $(date -u '+%Y-%m-%d %H:%M') UTC."
+        if gh release view voorstel-latest > /dev/null 2>&1; then
+          gh release upload voorstel-latest "$pdf" --clobber
+          gh release edit voorstel-latest --notes "$notes"
+        else
+          gh release create voorstel-latest "$pdf" --title "Voorstel (laatste versie)" --notes "$notes" --target "$GITHUB_SHA"
+        fi
