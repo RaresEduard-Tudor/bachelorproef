@@ -1,0 +1,32 @@
+name: Voorstel PDF
+
+on:
+  push:
+    branches: [ "main" ]
+    paths: [ "latex/**", ".github/workflows/voorstel-pdf.yml" ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: latex
+
+    steps:
+    - uses: actions/checkout@v7
+
+    - name: Build the Docker image
+      run: docker build -t bpimg -f docker/Dockerfile .
+
+    - name: Build the proposal
+      run: docker run --rm -v "$PWD":/bp bpimg sh /bp/docker/render_thesis.sh voorstel
+
+    - uses: actions/upload-artifact@v7
+      with:
+        name: voorstel
+        path: |
+          latex/output/*.pdf
+          latex/output/*.log
+        if-no-files-found: error
+        retention-days: 7

@@ -35,6 +35,8 @@ MSYS_NO_PATHCONV=1 docker run --rm -v "$(pwd -W):/bp" bpimg sh /bp/docker/render
 
 De PDF komt in `latex/output/TudorRaresEduard-BPvoorstel.pdf`. Controle: het `.log`-bestand bevat geen `undefined` en geen `Overfull`. Het Dockerfile gebruikt `debian:trixie`, omdat de repositories van `bullseye` niet meer bereikbaar zijn.
 
+Bij elke push naar `main` die iets in `latex/` wijzigt, bouwt GitHub Actions het voorstel opnieuw (`.github/workflows/voorstel-pdf.yml`). De PDF en het log staan zeven dagen als artifact bij de run, onder het tabblad Actions. Een build met de hand starten kan daar met "Run workflow".
+
 ## Tijdslijn
 
 | Datum | Deliverable |
