@@ -1,3 +1,4 @@
 # Lokale Claude-instellingen en Office-lockbestanden
 .claude/settings.local.json
 ~$*
+.claude/worktrees/
