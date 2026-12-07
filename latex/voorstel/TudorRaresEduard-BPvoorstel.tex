@@ -30,6 +30,13 @@
 % (voorkomt tekst die over de kolomrand loopt); wijzigt de vormgeving niet.
 \emergencystretch=3em
 
+% Kleurmarkering die de opdracht vraagt: probleemstelling, hoofdonderzoeksvraag
+% en deelvragen per domein, elk in een eigen kader met label.
+\usepackage[breakable]{tcolorbox}
+\newtcolorbox{markering}[2]{breakable, colback=#1!15, colframe=#1,
+  coltitle=black, fonttitle=\small\bfseries, title=#2, boxrule=0.6pt, arc=1pt,
+  left=4pt, right=4pt, top=3pt, bottom=3pt}
+
 \title{Het effect van een MCP-gebaseerde AI-assistent op snelheid, nauwkeurigheid en kosten van terugkerende taken rond tijdsregistratie, planning en projectmanagement in Dataverse, vergeleken met manuele uitvoering: een casestudie bij Flowkify}
 
 \author{Rares-Eduard Tudor}
@@ -42,6 +49,8 @@
 % \email{yasmine.alaoui@student.hogent.be}
 
 \supervisor[Co-promotor]{M. van Dun (Flowkify, \href{mailto:maarten@flowkify.com}{maarten@flowkify.com})}
+
+\projectrepo{https://github.com/RaresEduard-Tudor/bachelorproef}
 
 % Binnen welke specialisatierichting uit 3TI situeert dit onderzoek zich?
 % Kies uit deze lijst:
