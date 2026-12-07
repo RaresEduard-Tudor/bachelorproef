@@ -16,7 +16,6 @@ Promotor: Johan Decorte (HOGENT). Co-promotor: Maarten van Dun (Flowkify).
 | `latex/bachproef/` | De bachelorproef zelf (nog het sjabloon) |
 | `latex/poster/` | Poster voor de verdediging (nog het sjabloon) |
 | `bronnen/bronnen.md` | Logboek van alle bronnen: wat gelezen is, CRAAP-oordeel en waar de bron gebruikt wordt |
-| `documentatie/` | Richtlijnen, tijdslijn, checklists en de takenlijst van Flowkify |
 
 ## Voorstel bouwen
 
@@ -47,4 +46,4 @@ Bij elke push naar `main` die iets in `latex/` wijzigt, bouwt GitHub Actions het
 | 03/05/2027 | Finale draft |
 | 28/05/2027 | Indienen: bachelorproef, PDF en extra-info/AI-formulier |
 
-`documentatie/` bevat interne documenten van Flowkify en lesmateriaal van HOGENT. Deze repo blijft privé.
+Interne documenten van Flowkify en lesmateriaal van HOGENT staan lokaal in `documentatie/` en zitten bewust niet in deze publieke repo.
