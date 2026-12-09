@@ -7,39 +7,38 @@ Large language models (LLM's) worden steeds vaker ingezet als assistent die acti
 
 \subsection{Casus: Flowkify en Sara}
 
-Flowkify heeft met Sara een eigen MCP-server die de tijdsregistratie- en projectdata van het bedrijf in Dataverse ontsluit; een eerste versie is in gebruik. Medewerkers registreren hun uren manueel: op het einde van de dag noteert elke medewerker zijn uren in de PSA-toepassing (\emph{professional services automation}) van Flowkify: een Power App waarin medewerkers hun uren, verlof en projecten beheren en die met dezelfde Dataverse-databank verbonden is als Sara (M.\ van Dun, persoonlijke communicatie, 25 november 2026). Bij het registreren van uren verandert Sara dus enkel het invoerkanaal. Verlof staat daarnaast in een apart HR-systeem, maar Sara is enkel met de PSA verbonden, dus de PSA is in dit onderzoek de enige bron. Een project wordt vooraf betaald en krijgt zo een budget; per gewerkt uur gaat er een bedrag van dat budget af, volgens een uurtarief dat per medewerker en per project in de PSA staat (M.\ van Dun, persoonlijke communicatie, 25 november 2026). Daarom hangen budget- en facturatietaken (taken 7, 14 en 15) rechtstreeks af van correct geregistreerde uren.
-
-De co-promotor leverde zestien terugkerende taken aan rond tijdsregistratie, planning en projectmanagement, allemaal op de eigen Dataverse-tabellen van Flowkify (M.\ van Dun, persoonlijke communicatie, 2 november 2026). Elke taak krijgt een prioriteit (tabel~\ref{tab:taken}). De acht taken die Sara vandaag ondersteunt, hebben hoge prioriteit; de andere acht, met meer schrijftaken en vragen over meerdere tabellen, hebben lage prioriteit omdat hun tools pas tijdens de stage gebouwd worden.
+Flowkify heeft met Sara een eigen MCP-server die de tijdsregistratie- en projectdata van het bedrijf in Dataverse ontsluit; een eerste versie is in gebruik. Medewerkers registreren hun uren manueel: op het einde van de dag noteert elke medewerker zijn uren in de PSA-toepassing (\emph{professional services automation}) van Flowkify: een Power App waarin medewerkers hun uren, verlof en projecten beheren en die met dezelfde Dataverse-databank verbonden is als Sara (M.\ van Dun, persoonlijke communicatie, 25 november 2026). Bij het registreren van uren verandert Sara dus enkel het invoerkanaal. Verlof staat daarnaast in een apart HR-systeem, maar Sara is enkel met de PSA verbonden, dus de PSA is in dit onderzoek de enige bron. Een project wordt vooraf betaald en krijgt zo een budget; per gewerkt uur gaat er een bedrag van dat budget af, volgens een verkooptarief dat per medewerker en per project in de PSA staat (M.\ van Dun, persoonlijke communicatie, 25 november 2026). Daarom hangen budget- en facturatietaken (taken 7, 14 en 15) rechtstreeks af van correct geregistreerde uren. Sara werkt \emph{on-behalf-of}: elke tool-aanroep gebeurt met de PSA-rechten van de ingelogde gebruiker (M.\ van Dun, persoonlijke communicatie, 9 december 2026).
+De co-promotor leverde zestien terugkerende taken aan rond tijdsregistratie, planning en projectmanagement, allemaal op de eigen Dataverse-tabellen van Flowkify (M.\ van Dun, persoonlijke communicatie, 2 november 2026). Elke taak krijgt een prioriteit (tabel~\ref{tab:taken}). Taken die Sara vandaag volledig of grotendeels ondersteunt, hebben hoge prioriteit; de andere hebben lage prioriteit, omdat hun tools pas tijdens de stage gebouwd of uitgebreid worden (M.\ van Dun, persoonlijke communicatie, 9 december 2026).
 
 \begin{table*}[t]
   \centering
   \small
-  \begin{tabular}{@{}r p{6.2cm} p{3.2cm} l l@{}}
+  \begin{tabular}{@{}r p{0.43\textwidth} p{0.21\textwidth} l l@{}}
     \hline
     \# & Taak & Wie & Frequentie & Type \\
     \hline
-    \multicolumn{5}{@{}l}{\emph{Hoge prioriteit: Sara ondersteunt de taak al}} \\
+    \multicolumn{5}{@{}l}{\emph{Hoge prioriteit: Sara ondersteunt de taak volledig of grotendeels}} \\
     1 & Uren registreren op een project & Alle medewerkers & Dagelijks & Schrijven \\
     2 & Eigen gelogde uren van de voorbije week controleren & Alle medewerkers & Wekelijks & Lezen \\
     3 & Geplande uren en allocaties voor de komende week bekijken & Medewerkers, projectleider & Wekelijks & Lezen \\
     4 & Overuren van de lopende maand opvragen & Medewerkers, zaakvoerder & Maandelijks & Lezen \\
     5 & Bezettingsgraad opvragen en vergelijken met de target & Zaakvoerder, projectleider & Maandelijks & Lezen \\
+    9 & Gelogde uren corrigeren of verwijderen & Alle medewerkers & Ad hoc & Schrijven \\
+    10 & Verlof aanvragen voor een periode & Alle medewerkers & Ad hoc & Schrijven \\
+    14 & Budgetverbruik en prognose per project & Projectleider & Wekelijks & Lezen \\
+    \hline
+    \multicolumn{5}{@{}l}{\emph{Lage prioriteit: Sara ondersteunt de taak deels of nog niet}} \\
     6 & Resterend verlofsaldo en eerstvolgende feestdag opvragen & Alle medewerkers & Ad hoc & Lezen \\
     7 & Budget, budgetstatus en facturatiestatus van een project opvragen & Projectleider, zaakvoerder & Wekelijks & Lezen \\
     8 & Weekoverzicht: gelogd versus gepland per medewerker & Zaakvoerder & Wekelijks & Lezen \\
-    \hline
-    \multicolumn{5}{@{}l}{\emph{Lage prioriteit: tools nog te bouwen}} \\
-    9 & Gelogde uren corrigeren of verwijderen & Alle medewerkers & Ad hoc & Schrijven \\
-    10 & Verlof aanvragen voor een periode & Alle medewerkers & Ad hoc & Schrijven \\
     11 & Medewerker inplannen op een project & Projectleider & Wekelijks & Schrijven \\
     12 & Capaciteit zoeken: wie heeft volgende week nog X uur vrij? & Projectleider & Wekelijks & Lezen \\
     13 & Ontbrekende uren signaleren & Zaakvoerder & Wekelijks & Lezen \\
-    14 & Budgetverbruik en prognose per project & Projectleider & Wekelijks & Lezen \\
     15 & Facturatieoverzicht: wat is klaar om te factureren? & Zaakvoerder & Maandelijks & Lezen \\
     16 & Nieuw project of nieuwe klant aanmaken & Zaakvoerder & Ad hoc & Schrijven \\
     \hline
   \end{tabular}
-  \caption{De zestien terugkerende taken van Flowkify, per prioriteit (bron: M.\ van Dun, persoonlijke communicatie, 2 november 2026; omschrijvingen ingekort).}
+  \caption{De zestien terugkerende taken van Flowkify, per prioriteit (bron: M.\ van Dun, persoonlijke communicatie, 2 november en 9 december 2026; omschrijvingen ingekort).}
   \label{tab:taken}
 \end{table*}
 
@@ -68,7 +67,7 @@ Deelvragen 1 tot en met 3 behoren tot het probleemdomein, deelvragen 4 tot en me
 \begin{markering}{hogent-purple}{Deelvragen oplossingsdomein}
 \begin{enumerate}
   \setcounter{enumi}{3}
-  \item Hoe ontsluit Sara data en acties uit Dataverse voor een LLM-assistent, en welke beperkingen en risico's brengt die opzet mee?
+  \item Hoe ontsluit Sara data en acties uit Dataverse voor een LLM-assistent met de rechten van de ingelogde gebruiker, en welke beperkingen en risico's brengt die opzet mee?
   \item Hoe verschillen snelheid, nauwkeurigheid en kost tussen uitvoering via de assistent en uitvoering zonder assistent voor dezelfde taken, gemeten met dezelfde acceptatiecriteria, en hoe hangt dat verschil af van de complexiteit van de taak?
   \item Onder welke voorwaarden is het inzetten van de assistent voor Flowkify kwalitatief en economisch verantwoord?
 \end{enumerate}
@@ -97,7 +96,7 @@ Studies naar AI-assistenten geven uiteenlopende resultaten. Met ChatGPT daalde d
 
 In MCP verbinden hosts (LLM-toepassingen) via clients met servers die \emph{resources}, \emph{prompts} en \emph{tools} aanbieden. Omdat tools als willekeurige code-uitvoering gelden, moet de host de gebruiker om toestemming vragen voordat een tool wordt aangeroepen~\autocite{MCPSpec2026}. Dataverse kan zelf als MCP-server optreden~\autocite{MicrosoftDataverseMCP2026}, maar Sara is een zelfgebouwde server (M.\ van Dun, persoonlijke communicatie, 25 november 2026).
 
-Agents voltooien zakelijke taken nog weinig betrouwbaar. In $\tau$-bench slaagden de beste agents in minder dan de helft van de taken, en het aandeel taken dat in acht herhalingen telkens slaagde, bleef in het retaildomein onder 25\%~\autocite{YaoEtAl2024}. In TheAgentCompany lukten eenvoudigere taken vaker dan taken met een lange reeks stappen~\autocite{XuEtAl2024}. Geen van drie agents voerde in een veiligheidsevaluatie alle twaalf realistische taken correct én veilig uit~\autocite{BaekEtAl2026}. Daarom classificeert dit onderzoek de taken volgens complexiteit, voert het elke taak meermaals uit en werkt de assistent met testdata en minimale rechten.
+Agents voltooien zakelijke taken nog weinig betrouwbaar. In $\tau$-bench slaagden de beste agents in minder dan de helft van de taken, en het aandeel taken dat in acht herhalingen telkens slaagde, bleef in het retaildomein onder 25\%~\autocite{YaoEtAl2024}. In TheAgentCompany lukten eenvoudigere taken vaker dan taken met een lange reeks stappen~\autocite{XuEtAl2024}. Geen van drie agents voerde in een veiligheidsevaluatie alle twaalf realistische taken correct én veilig uit~\autocite{BaekEtAl2026}. Daarom classificeert dit onderzoek de taken volgens complexiteit, voert het elke taak meermaals uit en werkt de assistent met testdata en met de rechten van een testgebruiker.
 
 \subsection{Onderzoekshiaat}
 
@@ -113,11 +112,11 @@ Het onderzoek bestaat uit een nulmeting en een gepaard experiment, naar het voor
 
 Deelvraag 1 wordt beantwoord met een documentanalyse van de takenlijst, aangevuld met informatie van de co-promotor over de frequentie, de uitvoerders en de stappen van elke taak; daarbij worden ook de prioriteiten bevestigd of herzien. Elke taak wordt geclassificeerd volgens complexiteit: het aantal stappen, het aantal Dataverse-tabellen en lezen of schrijven. Per taak komen er meerdere varianten, bijvoorbeeld met een ander project of een andere periode, elk met een juist resultaat dat vooraf via een directe Dataverse-query is vastgelegd. Zo kan een deelnemer een antwoord niet uit het hoofd geven. Een taak geldt als afgewerkt wanneer het resultaat meteen juist is, zodat de gebruiker het niet hoeft te corrigeren (M.\ van Dun, persoonlijke communicatie, 2 november 2026).
 
-Voor deelvraag 3 worden de beveiligingsrollen in Dataverse en de logging van Sara geanalyseerd: per taak wordt vastgelegd welke rechten nodig zijn en of elke actie in de logs terug te vinden is. Die eisen komen samen met de correctheid in de acceptatiecriteria. Deelvraag 2 wordt beantwoord met de nulmeting: de taken worden zonder assistent uitgevoerd, door de oude werkwijze te volgen, en per uitvoering worden doorlooptijd en fouten geregistreerd. \emph{Deliverable}: takenset met classificatie, acceptatiecriteria en nulmeting.
+Voor deelvraag 3 worden de beveiligingsrollen in de PSA en de logging van Sara geanalyseerd: per taak en per rol (medewerker, projectleider, zaakvoerder) wordt vastgelegd welke PSA-rechten nodig zijn en of elke actie in de logs terug te vinden is. Omdat Sara met de rechten van de ingelogde gebruiker werkt, gelden in beide condities dezelfde rechten; elke testgebruiker krijgt de rol van wie de taak normaal uitvoert. Die eisen komen samen met de correctheid in de acceptatiecriteria. Deelvraag 2 wordt beantwoord met de nulmeting: de taken worden zonder assistent uitgevoerd, door de oude werkwijze te volgen, en per uitvoering worden doorlooptijd en fouten geregistreerd. \emph{Deliverable}: takenset met classificatie, acceptatiecriteria en nulmeting.
 
 \subsection{Fase 2: analyse van Sara en meetharnas (deelvragen 4 en 5)}
 
-Deelvraag 4 wordt beantwoord met een literatuurstudie (MCP-specificatie, Dataverse-documentatie, studies over MCP-beveiliging) en een technische analyse van Sara: welke tools Sara aanbiedt, op welke tabellen en met welke rechten. Daarnaast wordt een meetharnas gebouwd dat de testdata voor elke uitvoering terugzet in een gekende begintoestand, tijdstempels registreert, de resulterende Dataverse-records automatisch vergelijkt met het verwachte resultaat en het tokenverbruik logt. Omdat zelfgerapporteerde werktijd meetfouten bevat~\autocite{Jacobs1998}, wordt de doorlooptijd automatisch gelogd. Flowkify voegt aan Sara logging toe van het aantal tool-aanroepen en hun duur (M.\ van Dun, persoonlijke communicatie, 2 november 2026), bijgehouden in Log Analytics van Azure (M.\ van Dun, persoonlijke communicatie, 25 november 2026).
+Deelvraag 4 wordt beantwoord met een literatuurstudie (MCP-specificatie, Dataverse-documentatie, studies over MCP-beveiliging) en een technische analyse van Sara: welke tools Sara aanbiedt, op welke tabellen, en hoe de \emph{on-behalf-of}-aanmelding de PSA-rechten van de gebruiker doorgeeft. Een risico is dat de assistent binnen die rechten schrijfacties uitvoert die de gebruiker niet bedoelde. Daarnaast wordt een meetharnas gebouwd dat de testdata voor elke uitvoering terugzet in een gekende begintoestand, tijdstempels registreert, de resulterende Dataverse-records automatisch vergelijkt met het verwachte resultaat en het tokenverbruik logt. Omdat zelfgerapporteerde werktijd meetfouten bevat~\autocite{Jacobs1998}, wordt de doorlooptijd automatisch gelogd. Logging van het aantal tool-aanroepen en hun duur moet in Sara nog gebouwd worden; de co-promotor neemt dat op zich (M.\ van Dun, persoonlijke communicatie, 9 december 2026), en de logs komen in Log Analytics van Azure (M.\ van Dun, persoonlijke communicatie, 25 november 2026). Is ze niet klaar vóór het experiment, dan valt enkel de procesmaat weg.
 
 Een testomgeving van de PSA bestaat nog niet; de co-promotor bekijkt hoe die er komt (M.\ van Dun, persoonlijke communicatie, 25 november 2026). Komt er geen aparte omgeving, dan gebeuren alle taken op testprojecten met synthetische data en verwijdert het harnas na elke uitvoering de aangemaakte records. Medewerkers gebruiken Sara met verschillende clients, meestal Claude; het experiment legt één client, één model en een vaste Sara-versie (tag of commit) vast, samen met Flowkify gekozen vóór begin maart 2027. \emph{Deliverables}: overzicht van de tools van Sara met hun beperkingen en risico's, en het meetharnas met broncode in bijlage.
 
@@ -128,7 +127,7 @@ De takenset wordt uitgevoerd zonder en met assistent. In de assistentconditie fo
 \begin{itemize}
   \item \textbf{Snelheid}: doorlooptijd per uitvoering in seconden, van start tot bevestigd resultaat.
   \item \textbf{Nauwkeurigheid}: het aandeel uitvoeringen dat aan alle acceptatiecriteria voldoet, met een indeling van de fouten; de voltooiingsgraad (meteen juist, zonder correctie) en de consistentie (het aandeel taken dat in alle herhalingen slaagt)~\autocite{YaoEtAl2024}.
-  \item \textbf{Kosten}: arbeidskost (doorlooptijd $\times$ het interne uurtarief van de medewerker op het project, dat in de PSA staat en de loonkost weerspiegelt) plus token- en hostingkost, gedeeld door het aantal correcte uitvoeringen. De tokenkost volgt uit de gelogde tokens en de officiële prijs per miljoen invoer- en uitvoertokens van het gekozen model~\autocite{AnthropicPricing2026}.
+  \item \textbf{Kosten}: arbeidskost (doorlooptijd $\times$ de loonkost per uur van de medewerker) plus token- en hostingkost, gedeeld door het aantal correcte uitvoeringen. De PSA bevat per medewerker en project een verkooptarief; in fase 1 wordt nagekeken of er ook een uurtarief op basis van loonkost in staat (M.\ van Dun, persoonlijke communicatie, 9 december 2026). Zo niet, dan legt Flowkify een gemiddelde loonkost per uur per rol vast. De tokenkost volgt uit de gelogde tokens en de officiële prijs per miljoen invoer- en uitvoertokens van het gekozen model~\autocite{AnthropicPricing2026}.
   \item \textbf{Procesmaat}: het aantal tool-aanroepen en hun duur, uit de logging van Sara.
 \end{itemize}
 
