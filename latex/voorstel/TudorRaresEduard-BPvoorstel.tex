@@ -30,6 +30,12 @@
 % (voorkomt tekst die over de kolomrand loopt); wijzigt de vormgeving niet.
 \emergencystretch=3em
 
+% biblatex-apa kent geen Nederlands label voor een artikelnummer (eid).
+\DefineBibliographyStrings{dutch}{jourarticle = {Artikel}}
+
+% Links uitgelijnde tabelkolommen (takentabel).
+\usepackage{array}
+
 % Kleurmarkering die de opdracht vraagt: probleemstelling, hoofdonderzoeksvraag
 % en deelvragen per domein, elk in een eigen kader met label.
 \usepackage[breakable]{tcolorbox}
