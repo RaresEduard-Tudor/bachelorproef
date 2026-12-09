@@ -137,6 +137,23 @@ Aangepast na de check:
 
 Inkorting voorstel (2026-12-06, richtlijn briefing: "3-5 pagina's"): het voorstel citeert nu 18 bronnen (6 pagina's incl. referenties). Niet meer geciteerd maar behouden in `voorstel.bib` voor de literatuurstudie van de thesis: Dillon, Doshi, Drouin, Flechsig, Fu, Hou, Ishida, Kirmayr, Knorr, Laskar, Microsoft-FAQ, Mohammadi, Peng, Syed, Wang (2024), Wang (2026).
 
+### Zevende ronde: review van het voorstel (2026-12-09)
+
+Aanleiding: review door Gemini (Neon) op de release-PDF; elk punt zelf nagekeken.
+
+| Key | Domein | Wat | Bron en controle | CRAAP / opmerking |
+|---|---|---|---|---|
+| BrynjolfssonEtAl2023 | oplossing | Nu de gepubliceerde versie: *The Quarterly Journal of Economics* 140(2), 889-942 (2025) | Crossref op DOI 10.1093/qje/qjae044 (titel, auteurs, jaargang, pagina's) | Peer-reviewed; vervangt NBER w31161. In de tekst nu (Brynjolfsson e.a., 2025) |
+| WaltheryGershuny2019 | methodologie | Zelfgeschatte (stylised) werktijd wijkt systematisch af van tijdsregistratie in dagboeken: wie lang werkt overschat, wie kort werkt onderschat (conclusie); literatuuroverzicht §2.2.1 over de overschatting | *Social Indicators Research* 144(3), 1303-1321, DOI 10.1007/s11205-019-02074-3; open access, PDF gelezen via pdftotext (§2.2.1 en conclusie) | Peer-reviewed, recenter dan Jacobs (1998); domein arbeidsstatistiek, enkel in de methodologie gebruikt |
+
+Afgewezen: Gershuny e.a. (2019), *Sociological Methodology* 50(1), 318-349: hun vergelijking met camera's en accelerometers **ondersteunt** de nauwkeurigheid van tijdsdagboeken, dus niet bruikbaar voor de zin over meetfouten.
+
+Preprints zonder gepubliceerde versie (OpenAlex, 2026-12-09): BeckerEtAl2025, IpeirotisZheng2025, CristescuEtAl2025. In de bib nu met `eprinttype = {arxiv}` en de arXiv-DOI (10.48550/arXiv.*); in de literatuurstudie expliciet benoemd als preprints met indicatieve cijfers.
+
+MCPSpec2026: URL vastgezet op `https://modelcontextprotocol.io/specification/2026-07-28` (bestaat; `/latest` verwijst er nu naartoe).
+
+Het voorstel citeert nu 19 bronnen (7 pagina's incl. referenties).
+
 ## Open: overige kandidaten (niet geopend)
 
 Doel: een kwalitatieve bron die aantoont dat terugkerende administratieve of data-invoertaken tijd en fouten kosten. Kandidaten, **niet geopend of niet bruikbaar**:
